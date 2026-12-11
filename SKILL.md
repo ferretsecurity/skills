@@ -1,11 +1,11 @@
 ---
 name: writing-docs
-description: Write and edit repository docs to the team standard, based on the GitLab documentation guidelines. Use when creating or changing README.md, docs/*.md feature pages, CONTRIBUTING.md, ARCHITECTURE.md, SECURITY.md, MAINTAINERS.md, or GLOSSARY.md.
+description: Write and edit repository docs. Use when creating or changing README.md, docs/*.md feature pages, CONTRIBUTING.md, ARCHITECTURE.md, SECURITY.md, MAINTAINERS.md, or GLOSSARY.md, or when documenting a new feature, flag, or behavior.
 ---
 
 # Writing docs
 
-Docs follow the [GitLab documentation guidelines](https://docs.gitlab.com/development/documentation/) with the exceptions listed below.
+Docs follow the [GitLab documentation guidelines](https://docs.gitlab.com/development/documentation/), with the [differences](#differences-from-the-gitlab-guidelines) listed below.
 This file restates the parts you apply on every edit. For anything it does not cover, the GitLab guide is the reference.
 
 ## Steps
@@ -20,10 +20,11 @@ Done when: for every piece of content you can name the target file, the heading,
 ### 2. Start from a template
 
 For a new file, copy its template from `assets/`: `README.md`, `feature-page.md`, `CONTRIBUTING.md`, `ARCHITECTURE.md`, `SECURITY.md`, `MAINTAINERS.md`.
-For `GLOSSARY.md`, follow `assets/GLOSSARY-FORMAT.md`.
+For `GLOSSARY.md`, follow the Structure and Rules sections of `assets/GLOSSARY-FORMAT.md`.
 Keep the section order. Delete sections the repository has no content for.
+An HTML comment marks an optional section: keep the comment unchanged, or replace it with the filled-in section.
 
-Done when: no `<placeholder>` remains in the new file.
+Done when: no `<placeholder>` remains outside HTML comments.
 
 ### 3. Write
 
@@ -45,19 +46,19 @@ npx --yes markdownlint-cli2 --config .claude/skills/writing-docs/lint/.markdownl
 Fix every error. For each warning and suggestion, fix it or keep the text and state the reason in your report.
 If a linter is not installed, tell the user and continue with the other.
 
-Done when: both linters report zero errors, and every remaining warning has a stated reason.
+Done when: each installed linter reports zero errors, and every remaining warning has a stated reason.
 
 ### 5. Check
 
 Confirm each item for every page you changed:
 
 - The page opens with its purpose, and each task lists its prerequisites.
-- A runnable command appears on the first screen of the README and of each feature page.
-- Each task has an example with its expected output.
+- A runnable command appears within the first 30 lines of the README and of each feature page.
+- Each task whose result the reader must check shows the expected output.
 - Each troubleshooting heading names the symptom or error text the reader sees.
 - Every project term matches `GLOSSARY.md`.
-- Every relative link and anchor resolves.
-- The README links to every feature page.
+- Every relative link resolves: the linked file exists (`test -f <path>`), and each anchor matches a heading in that file.
+- The README links to every other doc in the doc map.
 
 Done when: every item holds, or your report names the item that fails and why.
 
@@ -75,8 +76,7 @@ Navigate by feature, not by document type: everything about one feature lives on
 | `MAINTAINERS.md` | Who maintains the project and which areas each person owns. |
 | `GLOSSARY.md` | Project terms, in the format of `assets/GLOSSARY-FORMAT.md`. |
 
-Move a section to its own page when it grows large: a long reference table, or five or more troubleshooting topics.
-Docs describe current behavior. Release notes and pull request descriptions record what changed.
+Docs describe current behavior. What changed goes in release notes and pull request descriptions, instead of a `CHANGELOG.md`.
 
 ## Topic types and page order
 
@@ -85,7 +85,7 @@ Each heading starts one topic, and each topic has one type:
 | Type | Purpose | Title | Body |
 |------|---------|-------|------|
 | Concept | What something is and when it matters | Noun: "Custom rules" | One or two paragraphs. May link inline to its tasks. |
-| Task | Steps to do one thing | Verb and noun: "Write a custom rule" | Optional one-line intro, a `Prerequisites:` list, numbered steps, example output. |
+| Task | Steps to do one thing | Verb and noun: "Write a custom rule" | Optional one-line intro, a `Prerequisites:` list, numbered steps, and example output when the reader must check the result. |
 | Reference | Facts to look up | Noun: "Rule file keys" | A table or a list. |
 | Troubleshooting | Fix one problem | The error text or symptom: "Error: `rule file not found`" | The cause in one sentence, then the fix. |
 
@@ -94,35 +94,32 @@ A page follows this order: concept, then tasks and reference, then `## Related t
 ## Page rules
 
 - Open every page with one or two sentences on what it is for, so a reader who lands on it directly knows where they are.
-- Put a runnable command as early as the page allows. Explain after the reader has something working.
+- Put a runnable command within the first 30 lines. Explain after the reader has something working.
 - Use headings that name the content, for example "Rule file keys" instead of "Overview" or "Details".
 - Write one `# Title` per file as plain Markdown, with no front matter.
 - Number ordered steps with `1.` on every item, so reordering needs no renumbering.
-- Name files in `docs/` in lowercase with dashes. Root files keep their usual uppercase names.
 
-## Exceptions to the GitLab guidelines
+## Differences from the GitLab guidelines
 
-GitLab writes for its own docs website. In a repository:
+GitLab writes for its own docs website, so some of its rules do not fit a repository. Where this file and GitLab differ, follow this file.
+The rules above already cover four differences: `README.md` as the front door, a plain `# Title`, one root `GLOSSARY.md`, and inline links from concepts to their tasks. Two more:
 
-- `README.md` is the front door. GitLab uses `_index.md`.
-- Titles are a plain `# Title`. GitLab puts titles and metadata in front matter.
-- Docs carry no tier, offering, or version-history badges. GitLab adds them for its product tiers.
-- One `GLOSSARY.md` lives at the root. GitLab puts glossaries inside feature pages.
-- Concept topics may link inline to their tasks. GitLab relies on its website navigation, which a Markdown file lacks.
+- Docs carry no tier, offering, or version-history badges.
+- Files in `docs/` use lowercase names with dashes, for example `custom-rules.md`. GitLab uses underscores. Root files keep their usual uppercase names.
 
 ## Writing rules
 
 1. Write in active voice and name who acts: the user, the tool, or the component. Then readers and agents can tell who does each action.
 1. Describe current behavior in present tense. Future and past tense hide whether something works now.
-1. Use each term exactly as `GLOSSARY.md` defines it, and use only that term. A synonym reads as a different concept, especially to an agent.
+1. Use each term exactly as `GLOSSARY.md` defines it, and use only that term. Add a missing project term to `GLOSSARY.md` before you rely on it. A synonym reads as a different concept, especially to an agent.
 1. Give one action per step, as an imperative, with the condition or location first: "In `rules.yaml`, add ...". Readers act before they finish a long step.
 1. Write "for example" and "that is" in full. Describe behavior without judging its difficulty. State what is true now, without dates or promises. These match the GitLab word list; ease words frustrate readers who struggle, and status words go stale.
-1. Use plain words. Define each project term in `GLOSSARY.md` before you rely on it. Idioms and jargon fail non-native readers and translation.
+1. Use plain words instead of idioms and jargon. Idioms and jargon fail non-native readers and translation.
 1. Put parallel items in a list or a table. A list is easier to scan than a long sentence.
 1. Keep sentences to 25 words or fewer. Short sentences are the one rule all controlled languages share, and the GitLab lint checks it.
 1. State requirements with "must" or "must not", recommendations with "should", and options with "can". These words have fixed meanings; phrases like "need to" or "ideally" leave the obligation unclear.
 1. Name exact values: the command, flag, path, file name, field name, or exit code. Vague instructions make agents guess.
-1. Give every task a runnable example with its expected output, and give every non-obvious rule a one-sentence reason. Readers copy examples, and reasons let them apply a rule to a new case.
+1. Show the expected output for every task whose result the reader must check. Give every non-obvious rule a one-sentence reason. Readers compare against examples, and reasons let them apply a rule to a new case.
 
 ## Improving this skill
 

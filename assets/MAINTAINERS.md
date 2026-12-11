@@ -1,5 +1,7 @@
 # Maintainers
 
+These people maintain <name>. Contact the maintainer of an area for reviews and questions about it.
+
 | Name | GitHub | Areas |
 |------|--------|-------|
 | <Name> | [<handle>](https://github.com/<handle>) | <What this person owns or reviews> |

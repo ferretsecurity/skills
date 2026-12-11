@@ -1,5 +1,7 @@
 # Security policy
 
+Use this policy to report a security vulnerability in <name> and to learn how reports are handled.
+
 ## Report a vulnerability
 
 Report vulnerabilities privately through <GitHub private vulnerability reporting at `https://github.com/<org>/<repo>/security/advisories/new`, or an email address>.

@@ -38,6 +38,7 @@ Example output:
 - [<Feature page title>](docs/<feature>.md): <one line>
 - [Architecture](ARCHITECTURE.md): how the code is organized
 - [Glossary](GLOSSARY.md): terms used in these docs
+- [Maintainers](MAINTAINERS.md): who maintains <name>
 
 ## Contributing
 

@@ -1,7 +1,7 @@
 # Architecture
 
-<name> is organized as described below, for contributors who need to find their way around the code.
-The content changes rarely, so it is revised a few times a year rather than on every change.
+Contributors use this map to find where things live in the <name> code and what must stay true.
+Update it when the code map, an invariant, or a boundary changes.
 
 ## Bird's eye view
 
