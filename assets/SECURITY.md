@@ -2,7 +2,7 @@
 
 ## Report a vulnerability
 
-Report vulnerabilities privately through <GitHub private vulnerability reporting at https://github.com/<org>/<repo>/security/advisories/new, or an email address>.
+Report vulnerabilities privately through <GitHub private vulnerability reporting at `https://github.com/<org>/<repo>/security/advisories/new`, or an email address>.
 Public issues are visible to everyone, so use the private channel.
 
 Include:

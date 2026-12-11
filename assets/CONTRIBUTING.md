@@ -49,7 +49,7 @@ To <task>:
 
 ## Review and approval
 
-<How pull requests are reviewed and who approves them. For example: "Each pull request needs approval from one maintainer listed in MAINTAINERS.md.">
+<How pull requests are reviewed and who approves them. For example: "Each pull request requires approval from one maintainer listed in MAINTAINERS.md.">
 
 ## Get help
 

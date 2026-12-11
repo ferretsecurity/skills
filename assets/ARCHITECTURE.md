@@ -1,7 +1,7 @@
 # Architecture
 
-This document describes the high-level structure of <name> for contributors.
-It covers things that change rarely, so it is revised a few times a year rather than on every change.
+<name> is organized as described below, for contributors who need to find their way around the code.
+The content changes rarely, so it is revised a few times a year rather than on every change.
 
 ## Bird's eye view
 

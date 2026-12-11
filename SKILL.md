@@ -69,7 +69,7 @@ Navigate by feature, not by document type: everything about one feature lives on
 |------|-------|
 | `README.md` | Front door: what the tool is, install, quick start, short main tasks, links to every other doc. Under about 150 lines. |
 | `docs/<feature>.md` | One page per feature: concept, tasks, reference, related topics, troubleshooting. |
-| `CONTRIBUTING.md` | Development setup, tests and lint, repository-specific contributor tasks, pull request checklist, review and approval. |
+| `CONTRIBUTING.md` | Development setup, tests and lint, repository-specific contributor tasks, the pull request checklist, and review and approval. |
 | `ARCHITECTURE.md` | Bird's eye view, code map, invariants, boundaries, cross-cutting concerns. |
 | `SECURITY.md` | Private vulnerability reporting, response timeline, supported versions, disclosure. |
 | `MAINTAINERS.md` | Who maintains the project and which areas each person owns. |
@@ -112,7 +112,7 @@ GitLab writes for its own docs website. In a repository:
 
 ## Writing rules
 
-1. Write in active voice and name who acts: the user, the tool, or the component. Readers and agents need to know who does each action.
+1. Write in active voice and name who acts: the user, the tool, or the component. Then readers and agents can tell who does each action.
 1. Describe current behavior in present tense. Future and past tense hide whether something works now.
 1. Use each term exactly as `GLOSSARY.md` defines it, and use only that term. A synonym reads as a different concept, especially to an agent.
 1. Give one action per step, as an imperative, with the condition or location first: "In `rules.yaml`, add ...". Readers act before they finish a long step.
