@@ -1,8 +1,8 @@
 {
-  "name": "local-skills",
-  "description": "Local Claude Code plugin marketplace for in-development plugins",
+  "name": "ferretsecurity-skills",
+  "description": "Claude Code plugins from ferretsecurity",
   "owner": {
-    "name": "egor karbutov"
+    "name": "ferretsecurity"
   },
   "plugins": [
     {
