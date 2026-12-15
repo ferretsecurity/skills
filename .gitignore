@@ -1,0 +1,49 @@
+# ── Project runtime artifacts ──────────────────
+.security-review/
+raw-tool-output/
+.audit/
+
+# ── Local planning & research artifacts ────────
+
+*.local*
+PLAN.md
+PLAN_global.md
+CLAUDE.md
+
+# ── Python ─────────────────────────────────────
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ── JavaScript / Node ──────────────────────────
+node_modules/
+
+# ── OS ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editors ────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*~
+
+# ── Misc tools ─────────────────────────────────
+.aider.tags.cache.v*/
+.worktrees/
+
+# ── Temp ───────────────────────────────────────
+temp*
+*.log
