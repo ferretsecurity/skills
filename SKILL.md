@@ -31,6 +31,8 @@ Done when: no `<placeholder>` remains outside HTML comments.
 Apply the [page rules](#page-rules) and the [writing rules](#writing-rules).
 Run every command you document and use its real output, trimmed.
 Check every flag, path, file name, and field name against the code.
+When the tool behaves inconsistently, for example one flag printed in two forms, ask the user to choose.
+The choices are a ticket to change the tool, or an explanation in the docs.
 
 Done when: every command, flag, path, and output in your change is verified by running it or by reading the code.
 
@@ -68,7 +70,7 @@ Navigate by feature, not by document type: everything about one feature lives on
 
 | File | Holds |
 |------|-------|
-| `README.md` | Front door: what the tool is, install, quick start, short main tasks, links to every other doc. Under about 150 lines. |
+| `README.md` | Front door: what the tool is, install, quick start, short main tasks, links to every other doc. Holds only what a new user needs to install and run a first scan. Other facts go on feature pages. Under about 150 lines. |
 | `docs/<feature>.md` | One page per feature: concept, tasks, reference, related topics, troubleshooting. |
 | `CONTRIBUTING.md` | Development setup, tests and lint, repository-specific contributor tasks, the pull request checklist, and review and approval. |
 | `ARCHITECTURE.md` | Bird's eye view, code map, invariants, boundaries, cross-cutting concerns. |
