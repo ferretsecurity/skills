@@ -120,6 +120,8 @@ The rules above already cover four differences: `README.md` as the front door, a
 1. State requirements with "must" or "must not", recommendations with "should", and options with "can". These words have fixed meanings; phrases like "need to" or "ideally" leave the obligation unclear.
 1. Name exact values: the command, flag, path, file name, field name, or exit code. Vague instructions make agents guess.
 1. Show the expected output for every task whose result the reader must check. Give every non-obvious rule a one-sentence reason. Readers compare against examples, and reasons let them apply a rule to a new case.
+1. For each config file the project reads, give a reference of every key: whether it is required, its allowed values, and its default. Readers guess keys that appear only in examples.
+1. For each state, label, or code the project prints or returns, say what it means and what the reader should do next. Readers cannot act on output they cannot interpret.
 
 ## Improving this skill
 
