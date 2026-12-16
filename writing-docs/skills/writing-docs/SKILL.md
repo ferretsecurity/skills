@@ -43,8 +43,10 @@ From the repository root, run both linters on the files you changed.
 
 ```shell
 vale --config <skill-dir>/lint/.vale.ini <files>
-npx --yes markdownlint-cli2 --config <skill-dir>/lint/.markdownlint-cli2.yaml <files>
+npx --yes markdownlint-cli2@0.23.2 --config <skill-dir>/lint/.markdownlint-cli2.yaml <files>
 ```
+
+The markdownlint version matches the GitLab commit that the lint config comes from, so every run gives the same results.
 
 Fix every error. For each warning and suggestion, fix it or keep the text and state the reason in your report.
 If a linter is not installed, tell the user and continue with the other.

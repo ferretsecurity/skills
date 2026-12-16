@@ -8,8 +8,15 @@ The skill follows the [GitLab documentation guidelines](https://docs.gitlab.com/
 
 The skill runs two linters. If one is missing, the skill tells you and uses the other.
 
-- [Vale](https://vale.sh/docs/install), for the GitLab style rules
-- Node.js, so that `npx` can run [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2)
+- Vale 3.21.0 or later, for the GitLab style rules. On macOS, run `brew install vale`. On other systems, download a release from the [Vale releases page](https://github.com/errata-ai/vale/releases), or see [Vale installation](https://vale.sh/docs/install).
+- Node.js, so that `npx` can run [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2). The skill pins version 0.23.2, and `npx` downloads it on first use.
+
+Check both:
+
+```shell
+vale --version
+npx --yes markdownlint-cli2@0.23.2 --help | head -1
+```
 
 ## Try it locally
 
