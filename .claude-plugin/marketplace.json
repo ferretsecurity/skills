@@ -10,6 +10,12 @@
       "version": "0.1.0",
       "description": "Write pull request titles and descriptions from the repository or organization pull request template.",
       "source": "./writing-prs"
+    },
+    {
+      "name": "writing-docs",
+      "version": "0.1.0",
+      "description": "Write and edit repository docs following the GitLab documentation guidelines, with templates and Vale and markdownlint configs.",
+      "source": "./writing-docs"
     }
   ]
 }

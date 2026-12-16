@@ -38,11 +38,12 @@ Done when: every command, flag, path, and output in your change is verified by r
 
 ### 4. Lint
 
-From the repository root, run both linters on the files you changed:
+From the repository root, run both linters on the files you changed.
+`<skill-dir>` is this skill's base directory, which Claude Code shows when the skill loads.
 
 ```shell
-vale --config .claude/skills/writing-docs/lint/.vale.ini <files>
-npx --yes markdownlint-cli2 --config .claude/skills/writing-docs/lint/.markdownlint-cli2.yaml <files>
+vale --config <skill-dir>/lint/.vale.ini <files>
+npx --yes markdownlint-cli2 --config <skill-dir>/lint/.markdownlint-cli2.yaml <files>
 ```
 
 Fix every error. For each warning and suggestion, fix it or keep the text and state the reason in your report.

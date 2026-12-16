@@ -1,0 +1,25 @@
+writing-docs plugin
+
+This plugin includes material from other projects. Each part keeps its own license.
+
+1. skills/writing-docs/lint/styles/gitlab_base/
+   39 Vale rules copied unchanged from gitlab-org/gitlab, doc/.vale/gitlab_base,
+   at commit a292139e61589ea705d6c4f92b6f11d530e99022.
+   Copyright GitLab Inc. Licensed under Creative Commons Attribution-ShareAlike 4.0
+   (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+   Source: https://gitlab.com/gitlab-org/gitlab/-/tree/a292139e61589ea705d6c4f92b6f11d530e99022/doc/.vale/gitlab_base
+   These files are not covered by the repository's Apache License 2.0.
+
+2. skills/writing-docs/lint/.markdownlint-cli2.yaml
+   Copied from the root of gitlab-org/gitlab at the same commit, with MD055 and
+   MD056 disabled. Copyright GitLab Inc. MIT License.
+
+3. skills/writing-docs/assets/GLOSSARY-FORMAT.md
+   Copied unchanged from mattpocock/skills,
+   skills/engineering/domain-modeling/GLOSSARY-FORMAT.md, at commit
+   2b7ab8c9471fad3fca0a9c0c9e1f52153408172b.
+   Copyright (c) 2026 Matt Pocock. MIT License. The file header carries the source.
+
+4. skills/writing-docs/assets/SECURITY.md, MAINTAINERS.md, CONTRIBUTING.md
+   Based on the CNCF project template: https://github.com/cncf/project-template
+   Licensed under the Apache License 2.0.
