@@ -1,6 +1,6 @@
 # writing-docs
 
-A Claude Code plugin with one skill, `writing-docs`. It writes and edits repository docs: `README.md`, feature pages in `docs/`, `CONTRIBUTING.md`, `ARCHITECTURE.md`, `SECURITY.md`, `MAINTAINERS.md`, and `GLOSSARY.md`.
+A Claude Code plugin with one skill, `writing-docs`. It writes and edits repository docs: `README.md`, the docs index `docs/README.md`, an overview page, feature pages in `docs/`, `CONTRIBUTING.md`, `ARCHITECTURE.md`, `SECURITY.md`, `MAINTAINERS.md`, and `GLOSSARY.md`.
 
 The skill follows the [GitLab documentation guidelines](https://docs.gitlab.com/development/documentation/), with the differences that a repository needs. It has templates for each file in `skills/writing-docs/assets/`, and lint configs in `skills/writing-docs/lint/`.
 

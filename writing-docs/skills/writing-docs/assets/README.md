@@ -35,10 +35,9 @@ Example output:
 
 ## Documentation
 
-- [<Feature page title>](docs/<feature>.md): <one line>
-- [Architecture](ARCHITECTURE.md): how the code is organized
-- [Glossary](GLOSSARY.md): terms used in these docs
-- [Maintainers](MAINTAINERS.md): who maintains <name>
+<!-- Add this line only when the repository has an overview page:
+Start here: [How <name> works](docs/<overview>.md). -->
+For every doc, see the [documentation index](docs/README.md).
 
 ## Contributing
 
