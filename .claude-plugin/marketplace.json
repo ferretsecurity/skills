@@ -1,0 +1,15 @@
+{
+  "name": "local-skills",
+  "description": "Local Claude Code plugin marketplace for in-development plugins",
+  "owner": {
+    "name": "egor karbutov"
+  },
+  "plugins": [
+    {
+      "name": "writing-prs",
+      "version": "0.1.0",
+      "description": "Write pull request titles and descriptions from the repository or organization pull request template.",
+      "source": "./writing-prs"
+    }
+  ]
+}
