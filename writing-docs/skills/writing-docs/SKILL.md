@@ -1,6 +1,6 @@
 ---
 name: writing-docs
-description: Write and edit repository docs. Use when creating or changing README.md, docs/*.md feature pages, CONTRIBUTING.md, ARCHITECTURE.md, SECURITY.md, MAINTAINERS.md, or GLOSSARY.md, or when documenting a new feature, flag, or behavior.
+description: Write and edit repository docs. Use when creating or changing README.md, docs/*.md pages, CONTRIBUTING.md, ARCHITECTURE.md, SECURITY.md, MAINTAINERS.md, or GLOSSARY.md, or when documenting a new feature, flag, or behavior.
 ---
 
 # Writing docs
@@ -20,7 +20,7 @@ Done when: for every piece of content you can name the target file, the heading,
 
 ### 2. Start from a template
 
-For a new file, copy its template from `assets/`: `README.md`, `feature-page.md`, `CONTRIBUTING.md`, `ARCHITECTURE.md`, `SECURITY.md`, `MAINTAINERS.md`.
+For a new file, copy its template from `assets/`: `README.md`, `docs-index.md` for `docs/README.md`, `overview-page.md`, `feature-page.md`, `CONTRIBUTING.md`, `ARCHITECTURE.md`, `SECURITY.md`, `MAINTAINERS.md`.
 For `GLOSSARY.md`, follow the Structure and Rules sections of `assets/GLOSSARY-FORMAT.md`.
 Keep the section order. Delete sections the repository has no content for.
 An HTML comment marks an optional section: keep the comment unchanged, or replace it with the filled-in section.
@@ -75,7 +75,8 @@ Confirm each item for every page you changed. When an item does not fit the page
 - Each troubleshooting heading names the symptom or error text the reader sees.
 - Every project term matches `GLOSSARY.md`.
 - Every relative link resolves: the linked file exists (`test -f <path>`), and each anchor matches a heading in that file.
-- The README links to every other doc in the doc map.
+- `docs/README.md` links to every other doc in the doc map, and `README.md` links to `docs/README.md`.
+- Each feature page has a `## Related topics` section.
 
 Done when: every item holds or does not apply, and your report names each item that fails or does not apply, and why.
 
@@ -95,7 +96,10 @@ Navigate by feature, not by document type: everything about one feature lives on
 
 | File | Holds |
 |------|-------|
-| `README.md` | Front door: what the tool is, install, quick start, short main tasks, links to every other doc. Holds only what a new user needs to install and run a first scan. Other facts go on feature pages. Under about 150 lines. |
+| `README.md` | Front door: what the tool is, install, quick start, short main tasks, and links to `docs/README.md` and, when there is one, the overview. Holds only what a new user needs to install and run the tool for the first time. Other facts go on feature pages. Under about 150 lines. |
+| `docs/README.md` | Docs index: links to every other doc, grouped by what the reader wants to do. The overview, when there is one, comes first. GitHub shows this file when a reader opens the `docs/` folder. |
+| `docs/<overview>.md` | Optional overview, for a tool with a flow of three or more steps. See [Overview page](#overview-page). |
+| `docs/cli.md` | For a command-line tool: every command, flag, and exit code. |
 | `docs/<feature>.md` | One page per feature: concept, tasks, reference, related topics, troubleshooting. |
 | `CONTRIBUTING.md` | Development setup, tests and lint, repository-specific contributor tasks, the pull request checklist, and review and approval. |
 | `ARCHITECTURE.md` | Bird's eye view, code map, invariants, boundaries, cross-cutting concerns. |
@@ -104,6 +108,17 @@ Navigate by feature, not by document type: everything about one feature lives on
 | `GLOSSARY.md` | Project terms, in the format of `assets/GLOSSARY-FORMAT.md`. |
 
 Docs describe current behavior. What changed goes in release notes and pull request descriptions, instead of a `CHANGELOG.md`.
+
+### Overview page
+
+The overview shows how the parts of the tool work together, and sends the reader to the feature pages for details.
+
+- Follow one example through every step, so the reader follows one story.
+- Give each step at most three sentences and a link to its feature page.
+- Put each fact on its feature page first, and only then summarize it in the overview. Then the two pages cannot disagree.
+- Keep the overview to about 100 lines, so a reader finishes it in one sitting.
+
+The overview has its own order: the example, then one heading per step, then `## Related topics`.
 
 ## Topic types and page order
 
@@ -122,6 +137,7 @@ A page follows this order: concept, then tasks and reference, then `## Related t
 
 - Open every page with one or two sentences on what it is for, so a reader who lands on it directly knows where they are.
 - Put a runnable command within the first 30 lines. Explain after the reader has something working.
+- Link a project term or feature to the page that explains it at its first mention on a page. Later mentions stay plain text, so links do not crowd the page.
 - Use headings that name the content, for example "Rule file keys" instead of "Overview" or "Details".
 - Write one `# Title` per file as plain Markdown, with no front matter.
 - Number ordered steps with `1.` on every item, so reordering needs no renumbering.
@@ -129,7 +145,14 @@ A page follows this order: concept, then tasks and reference, then `## Related t
 ## Differences from the GitLab guidelines
 
 GitLab writes for its own docs website, so some of its rules do not fit a repository. Where this file and GitLab differ, follow this file.
-The rules above already cover four differences: `README.md` as the front door, a plain `# Title`, one root `GLOSSARY.md`, and inline links from concepts to their tasks. Two more:
+The rules above already cover these differences:
+
+- `README.md` as the front door, and `docs/README.md` as the docs index.
+- A plain `# Title`.
+- One root `GLOSSARY.md`.
+- Inline links at the first mention of a term.
+
+Two more differences:
 
 - Docs carry no tier, offering, or version-history badges.
 - Files in `docs/` use lowercase names with dashes, for example `custom-rules.md`. GitLab uses underscores. Root files keep their usual uppercase names.
