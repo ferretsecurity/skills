@@ -60,7 +60,11 @@ To add a plugin:
 
 ## Change a plugin
 
-When you change a plugin, raise its version in both `<plugin>/.claude-plugin/plugin.json` and its entry in `.claude-plugin/marketplace.json`.
+When you change a plugin, raise its version in both `<plugin>/.claude-plugin/plugin.json` and its entry in `.claude-plugin/marketplace.json`:
+
+- Raise the patch number, for example 0.1.0 to 0.1.1, for fixes and README changes.
+- Raise the minor number, for example 0.1.0 to 0.2.0, when the skill gets a new step, rule, or section.
+
 With an unchanged version, `claude plugin update` reports that the plugin is already at the latest version, and users keep the old files.
 
 ## Pull request checklist
