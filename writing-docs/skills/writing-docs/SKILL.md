@@ -13,6 +13,7 @@ This file restates the parts you apply on every edit. For anything it does not c
 ### 1. Place the content
 
 Decide where each piece of content belongs, using the [doc map](#doc-map) and the [topic types](#topic-types-and-page-order).
+Fetch the default branch first, for example `git fetch origin`, and read the pages there. A local copy can be behind the pages that already exist.
 Extend the page that already covers the feature before creating a new page.
 
 Done when: for every piece of content you can name the target file, the heading, and the topic type.
@@ -23,6 +24,17 @@ For a new file, copy its template from `assets/`: `README.md`, `feature-page.md`
 For `GLOSSARY.md`, follow the Structure and Rules sections of `assets/GLOSSARY-FORMAT.md`.
 Keep the section order. Delete sections the repository has no content for.
 An HTML comment marks an optional section: keep the comment unchanged, or replace it with the filled-in section.
+
+To bring an existing file into a template's structure, make three commits: move or rename the file, correct facts in place, then restructure.
+Then `git log --follow` keeps the history, and each fact change stays visible in review.
+After restructuring, check that every sentence of the old file is in the new one, or was removed on purpose.
+
+For `GLOSSARY.md`, also:
+
+- Put term groups as `###` headings under `## Language`.
+- Write a term in sentence case in its entry, for example `**Built-in rule**:`. In a sentence, write it in lowercase, for example `a **detector**`, unless it is a proper noun.
+- If the repository has a glossary under another name, such as `CONTEXT.md` or `docs/glossary.md`, rename it to `GLOSSARY.md` and update every link to it. Merge two glossaries into one.
+- Define concepts in the glossary, and list a concept's allowed values when the values are its meaning, for example the presence values. Document field names and CLI flags on reference pages, and link to them.
 
 Done when: no `<placeholder>` remains outside HTML comments.
 
@@ -55,7 +67,7 @@ Done when: each installed linter reports zero errors, and every remaining warnin
 
 ### 5. Check
 
-Confirm each item for every page you changed:
+Confirm each item for every page you changed. When an item does not fit the page, for example task items on `GLOSSARY.md`, mark it as not applicable:
 
 - The page opens with its purpose, and each task lists its prerequisites.
 - A runnable command appears within the first 30 lines of the README and of each feature page.
@@ -65,7 +77,17 @@ Confirm each item for every page you changed:
 - Every relative link resolves: the linked file exists (`test -f <path>`), and each anchor matches a heading in that file.
 - The README links to every other doc in the doc map.
 
-Done when: every item holds, or your report names the item that fails and why.
+Done when: every item holds or does not apply, and your report names each item that fails or does not apply, and why.
+
+## Audit existing docs
+
+To report how the existing docs meet this skill, without changing them:
+
+1. Run step 4 on every file in the doc map that exists.
+1. Run step 5 on the same files.
+1. Report, per file: linter counts, the step 5 items that fail, and files from the doc map that are missing.
+
+Done when: the user has the report, and no file is changed.
 
 ## Doc map
 
@@ -127,6 +149,7 @@ The rules above already cover four differences: `README.md` as the front door, a
 1. Show the expected output for every task whose result the reader must check. Give every non-obvious rule a one-sentence reason. Readers compare against examples, and reasons let them apply a rule to a new case.
 1. For each config file the project reads, give a reference of every key: whether it is required, its allowed values, and its default. Readers guess keys that appear only in examples.
 1. For each state, label, or code the project prints or returns, say what it means and what the reader should do next. Readers cannot act on output they cannot interpret.
+1. Spell out an acronym at its first use on each page, in the form `Software Composition Analysis (SCA)`. Put an acronym that is a code value, such as a field name, in backticks. Readers may not know the acronym, and the Vale `Uppercase` rule accepts it after the first use.
 
 ## Improving this skill
 
