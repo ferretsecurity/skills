@@ -1,8 +1,8 @@
 {
-  "name": "local-skills",
-  "description": "Local Claude Code plugin marketplace for in-development plugins",
+  "name": "ferretsecurity-skills",
+  "description": "Claude Code plugins from ferretsecurity",
   "owner": {
-    "name": "egor karbutov"
+    "name": "ferretsecurity"
   },
   "plugins": [
     {
@@ -10,6 +10,12 @@
       "version": "0.1.0",
       "description": "Write pull request titles and descriptions from the repository or organization pull request template.",
       "source": "./writing-prs"
+    },
+    {
+      "name": "writing-docs",
+      "version": "0.1.0",
+      "description": "Write and edit repository docs following the GitLab documentation guidelines, with templates and Vale and markdownlint configs.",
+      "source": "./writing-docs"
     }
   ]
 }
