@@ -39,7 +39,7 @@ If one linter is missing, the skill tells you and uses the other.
 In Claude Code, ask for a doc change, for example "Write a README for this repository".
 Claude Code loads the skill when you create or change one of the files it covers. To call it by name, type `/writing-docs:writing-docs`.
 
-The skill places, writes, lints, and checks the change, and reports what fails and each section's word count against its size budget.
+The skill places, writes, lints, and checks the change, and reports what fails and each section that is over its size budget.
 
 To report how existing docs meet the skill without changing them, ask Claude to audit the docs with the `writing-docs` skill.
 

@@ -15,19 +15,9 @@ This file restates the parts you apply on every edit. For anything it does not c
 Decide where each piece of content belongs, using the [doc map](#doc-map) and the [topic types](#topic-types-and-page-order).
 Fetch the default branch first, for example `git fetch origin`, and read the pages there. A local copy can be behind the pages that already exist.
 Extend the page that already covers the feature before creating a new page.
-When you add a new kind of page that contributors must keep current, add a step to `CONTRIBUTING.md` that says when to update it.
+Some pages must change with the code, such as a list of supported formats or a CLI reference. When you add one, add a line to `CONTRIBUTING.md` that says which code change requires updating it.
 
-Set a size budget for each section, in prose words, without code blocks and tables:
-
-| Section | Budget |
-|---------|--------|
-| Opening, before the first task | About 150 words |
-| Each task | About 250 words |
-| Reference text outside tables | About 300 words |
-
-On a lookup page, which readers search instead of reading in order, the budget applies to each section, not to the page.
-
-Done when: for every piece of content you can name the target file, the heading, the topic type, and the budget.
+Done when: for every piece of content you can name the target file, the heading, and the topic type.
 
 ### 2. Start from a template
 
@@ -36,8 +26,9 @@ For `GLOSSARY.md`, follow the Structure and Rules sections of `assets/GLOSSARY-F
 Keep the section order. Delete sections the repository has no content for.
 An HTML comment marks an optional section: keep the comment unchanged, or replace it with the filled-in section.
 
-To restructure an existing file, or to move text between pages, make three commits. First move the text or rename the file, then correct facts in place, then restructure.
-Then `git log --follow` keeps the history, and each fact change stays visible in review.
+To restructure a file or move text between pages, keep three separate changes. First move the text or rename the file. Then correct the facts you verified in step 3, then restructure.
+If the user asks you to commit, make one commit per change. Then `git log --follow` keeps the history, and each fact change stays visible in review.
+Without a request to commit, tell the user how the changes split.
 After restructuring, check that every sentence of the old file is in the new one, or was removed on purpose.
 
 For `GLOSSARY.md`, also:
@@ -54,22 +45,38 @@ Done when: no `<placeholder>` remains outside HTML comments.
 ### 3. Write
 
 Apply the [page rules](#page-rules) and the [writing rules](#writing-rules).
-Run every command you document and use its real output, trimmed. Check that the output matches what the text says the command does.
-When a documented command writes files, run it on `.` or on a copy, never on files inside the repository, such as test fixtures.
+Run each documented command that only reads, and use its real output, trimmed. Check that the output matches what the text says the command does.
+Run a command that writes files in a temporary copy of the repository.
+Check a command that publishes, deploys, deletes, installs, or calls a remote service against the code or its `--help` instead of running it. List it in your report as not run.
 Check every flag, path, file name, and field name against the code.
-Check moved text like new text. When no test file covers a fact, test it on a small input file you create. When nothing can test it, delete it and tell the user.
+Check moved text like new text. Verify each fact by running it or by reading the code. When you can do neither, keep the text, and list it in your report as unverified. The user decides.
 
 When the tool behaves inconsistently, for example one flag printed in two forms, ask the user to choose.
 The choices are a ticket to change the tool, or an explanation in the docs.
 When the tool has a bug or a gap, tell the user, so they can record it. Document how the tool works now, with a workaround if there is one, without waiting for the fix.
-Leave out promises to readers, such as response times or supported versions, and tell the user which decisions the maintainers must make.
+Write a promise to readers, such as a response time or a supported version, only with a value a maintainer gave you. Otherwise delete that section, and tell the user which decisions the maintainers must make.
 
-Then run the [sentence check](#sentence-check) on every sentence you wrote, and count the prose words of each section.
+Then run the [sentence check](#sentence-check) on every sentence you wrote.
+
+Each section you changed has a size budget, in prose words without code blocks and tables:
+
+| Section | Budget |
+|---------|--------|
+| Opening, before the first task | About 150 words |
+| Each task section | About 250 words |
+| Each reference section, text outside tables | About 300 words |
+
+Other sections have no budget. To count the words of each section in a file, run:
+
+```shell
+awk '/^[ \t]*```/{c=!c;next} c||/^[ \t]*\|/{next} /^#/{if(h)print n, h; h=$0; n=0; next} {n+=NF} END{print n, h}' <file>
+```
+
 When a section is over its budget, cut what the reader does not need first, then split the section or keep it.
-Report each section that stays over, by how much, and why. The user decides. Keep every fact the reader needs, even over budget.
+Keep every fact the reader needs, even over budget. The user decides.
 
 Done when: every command, flag, path, and output in your change is verified by running it or by reading the code.
-Every sentence passes the sentence check, and your report gives each section's word count against its budget.
+Your report names the sentences you deleted or split, and each section that is over budget, by how much, and why.
 
 ### 4. Lint
 
@@ -97,12 +104,13 @@ Confirm each item for every page you changed. When an item does not fit the page
 - Each task whose result the reader must check shows the expected output.
 - Each troubleshooting heading names the symptom or error text the reader sees.
 - Every project term matches `GLOSSARY.md`.
-- Every relative link outside HTML comments resolves: the linked file exists (`test -f <path>`), and each anchor matches a heading in that file. When you rename or remove a heading, search all docs for links to its old anchor.
+- Every relative link outside HTML comments resolves: the linked file or folder exists (`test -e <path>`), and each anchor matches a heading in that file. When you rename or remove a heading, search all docs for links to its old anchor.
 - Every table starts with a header row and a `|---|` line. Without them, the rows render as one paragraph, and the linters do not report it.
-- `docs/README.md` links to every other doc in the doc map, and `README.md` links to `docs/README.md`.
+- When there is a `docs/README.md`, it links to every user page, not records or decision records, and `README.md` links to it.
 - Each feature page has `## Related topics`, followed only by `## Troubleshooting`, if there is one.
 
 Done when: every item holds or does not apply, and your report names each item that fails or does not apply, and why.
+Text you added in steps 4 and 5 has passed the sentence check. The word counts in your report come from the final text.
 
 ## Audit existing docs
 
@@ -121,7 +129,7 @@ Navigate by feature, not by document type: everything about one feature lives on
 | File | Holds |
 |------|-------|
 | `README.md` | Front door: what the tool is, install, quick start, short main tasks, and links to `docs/README.md` and, when there is one, the overview. Holds only what a new user needs to install and run the tool for the first time. Other facts go on feature pages. Under about 150 lines. |
-| `docs/README.md` | Docs index: links to every other doc, grouped by what the reader wants to do. The overview, when there is one, comes first. GitHub shows this file when a reader opens the `docs/` folder. |
+| `docs/README.md` | Docs index: links to every user page, grouped by what the reader wants to do. The overview, when there is one, comes first. GitHub shows this file when a reader opens the `docs/` folder. |
 | `docs/<overview>.md` | Optional overview, for a tool with a flow of three or more steps. See [Overview page](#overview-page). |
 | `docs/cli.md` | For a command-line tool: every command, flag, and exit code. |
 | `docs/<feature>.md` | One page per feature: concept, tasks, reference, related topics, troubleshooting. |
@@ -143,7 +151,7 @@ Keep plans, designs, and proposals for work not built yet out of the user docs. 
 Some files in `docs/` are records, not user pages: research findings or test results, each true on a stated date.
 
 - Keep a record's wording as it is: the writing rules do not apply to it. Change a record only when it becomes wrong, and update its date.
-- Delete a record when the feature it is about is removed.
+- When the feature a record is about is removed, tell the user, so they can decide whether to delete the record.
 - Give each records folder a `README.md` that says what the folder is for and which rules apply. Leave out a list of its files, because the list goes stale with each new file.
 - Link records folders from `CONTRIBUTING.md`, not from `docs/README.md`. Users of the tool do not need them.
 
@@ -221,12 +229,12 @@ Two more differences:
 Read each sentence you wrote once, and delete or fix a sentence that:
 
 1. Uses a term the reader has not seen, without defining or linking it.
-1. Describes the feature before the reader's problem.
-1. States a fact that another page owns, or that this page already states. Link to the other page, or delete the repeat.
+1. Opens a section with the feature instead of the reader's problem or goal.
+1. States a fact that another page owns, or that this page already states. Link to the other page, or delete the repeat. A short summary that links to the owning page is fine in the overview and the README.
 1. Restates the heading, an example, or a default, so the reader does nothing different.
 1. Uses internal code words for what the reader sees, such as "plans", "selected", or "subject".
 1. Names one thing with a second term.
-1. Holds more than one fact.
+1. Joins two unrelated facts with "and" or a semicolon. Split it.
 1. Repeats an example that shows the same output shape as another.
 1. Uses a category word where the exact text exists, such as "unsupported characters" for `:`, `%`, or `$`.
 

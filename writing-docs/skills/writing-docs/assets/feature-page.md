@@ -7,9 +7,9 @@ To <main task>, see [<task title>](#<task-anchor>).
 For where <feature> fits in <the tool's flow>, see [<overview step>](<overview>.md#<step-anchor>). -->
 
 <!-- Add this table only when the page has three or more tasks:
-| When you want to | Task | Flag |
-|------------------|------|------|
-| <Situation the reader is in> | [<Task title>](#<task-anchor>) | `<flag>` | -->
+| When you want to | Task | Option |
+|------------------|------|--------|
+| <Situation the reader is in> | [<Task title>](#<task-anchor>) | `<flag, option, or setting>` | -->
 
 ## <Task title: verb + noun>
 
