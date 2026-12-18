@@ -1,6 +1,6 @@
 # writing-docs
 
-A Claude Code plugin with one skill, `writing-docs`. It writes and edits repository docs: `README.md`, the docs index `docs/README.md`, an overview page, feature pages in `docs/`, `CONTRIBUTING.md`, `ARCHITECTURE.md`, `SECURITY.md`, `MAINTAINERS.md`, and `GLOSSARY.md`.
+A Claude Code plugin with one skill, `writing-docs`. It writes and edits repository docs: `README.md`, the docs index `docs/README.md`, an overview page, feature pages in `docs/`, decision records in `docs/adr/`, `CONTRIBUTING.md`, `ARCHITECTURE.md`, `SECURITY.md`, `MAINTAINERS.md`, and `GLOSSARY.md`.
 
 The skill follows the [GitLab documentation guidelines](https://docs.gitlab.com/development/documentation/), with the differences that a repository needs. It has templates for each file in `skills/writing-docs/assets/`, and lint configs in `skills/writing-docs/lint/`.
 
@@ -39,7 +39,7 @@ If one linter is missing, the skill tells you and uses the other.
 In Claude Code, ask for a doc change, for example "Write a README for this repository".
 Claude Code loads the skill when you create or change one of the files it covers. To call it by name, type `/writing-docs:writing-docs`.
 
-The skill places, writes, lints, and checks the change, and reports what fails.
+The skill places, writes, lints, and checks the change, and reports what fails and each section's word count against its size budget.
 
 To report how existing docs meet the skill without changing them, ask Claude to audit the docs with the `writing-docs` skill.
 

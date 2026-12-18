@@ -15,8 +15,19 @@ This file restates the parts you apply on every edit. For anything it does not c
 Decide where each piece of content belongs, using the [doc map](#doc-map) and the [topic types](#topic-types-and-page-order).
 Fetch the default branch first, for example `git fetch origin`, and read the pages there. A local copy can be behind the pages that already exist.
 Extend the page that already covers the feature before creating a new page.
+When you add a new kind of page that contributors must keep current, add a step to `CONTRIBUTING.md` that says when to update it.
 
-Done when: for every piece of content you can name the target file, the heading, and the topic type.
+Set a size budget for each section, in prose words, without code blocks and tables:
+
+| Section | Budget |
+|---------|--------|
+| Opening, before the first task | About 150 words |
+| Each task | About 250 words |
+| Reference text outside tables | About 300 words |
+
+On a lookup page, which readers search instead of reading in order, the budget applies to each section, not to the page.
+
+Done when: for every piece of content you can name the target file, the heading, the topic type, and the budget.
 
 ### 2. Start from a template
 
@@ -25,7 +36,7 @@ For `GLOSSARY.md`, follow the Structure and Rules sections of `assets/GLOSSARY-F
 Keep the section order. Delete sections the repository has no content for.
 An HTML comment marks an optional section: keep the comment unchanged, or replace it with the filled-in section.
 
-To bring an existing file into a template's structure, make three commits: move or rename the file, correct facts in place, then restructure.
+To restructure an existing file, or to move text between pages, make three commits. First move the text or rename the file, then correct facts in place, then restructure.
 Then `git log --follow` keeps the history, and each fact change stays visible in review.
 After restructuring, check that every sentence of the old file is in the new one, or was removed on purpose.
 
@@ -35,18 +46,30 @@ For `GLOSSARY.md`, also:
 - Write a term in sentence case in its entry, for example `**Built-in rule**:`. In a sentence, write it in lowercase, for example `a **detector**`, unless it is a proper noun.
 - If the repository has a glossary under another name, such as `CONTEXT.md` or `docs/glossary.md`, rename it to `GLOSSARY.md` and update every link to it. Merge two glossaries into one.
 - Define concepts in the glossary, and list a concept's allowed values when the values are its meaning, for example the presence values. Document field names and CLI flags on reference pages, and link to them.
+- When a term is new or has several names in the code and docs, agree on it with the user before you add it. If the `domain-modeling` skill is installed, use it for this.
+- When the docs use a short form of a term widely, name it in the term's entry, for example "a *config* for short". The short form then counts as the term.
 
 Done when: no `<placeholder>` remains outside HTML comments.
 
 ### 3. Write
 
 Apply the [page rules](#page-rules) and the [writing rules](#writing-rules).
-Run every command you document and use its real output, trimmed.
+Run every command you document and use its real output, trimmed. Check that the output matches what the text says the command does.
+When a documented command writes files, run it on `.` or on a copy, never on files inside the repository, such as test fixtures.
 Check every flag, path, file name, and field name against the code.
+Check moved text like new text. When no test file covers a fact, test it on a small input file you create. When nothing can test it, delete it and tell the user.
+
 When the tool behaves inconsistently, for example one flag printed in two forms, ask the user to choose.
 The choices are a ticket to change the tool, or an explanation in the docs.
+When the tool has a bug or a gap, tell the user, so they can record it. Document how the tool works now, with a workaround if there is one, without waiting for the fix.
+Leave out promises to readers, such as response times or supported versions, and tell the user which decisions the maintainers must make.
+
+Then run the [sentence check](#sentence-check) on every sentence you wrote, and count the prose words of each section.
+When a section is over its budget, cut what the reader does not need first, then split the section or keep it.
+Report each section that stays over, by how much, and why. The user decides. Keep every fact the reader needs, even over budget.
 
 Done when: every command, flag, path, and output in your change is verified by running it or by reading the code.
+Every sentence passes the sentence check, and your report gives each section's word count against its budget.
 
 ### 4. Lint
 
@@ -70,13 +93,14 @@ Done when: each installed linter reports zero errors, and every remaining warnin
 Confirm each item for every page you changed. When an item does not fit the page, for example task items on `GLOSSARY.md`, mark it as not applicable:
 
 - The page opens with its purpose, and each task lists its prerequisites.
-- A runnable command appears within the first 30 lines of the README and of each feature page.
+- The README and each feature page show the first thing the reader does within the first 30 lines.
 - Each task whose result the reader must check shows the expected output.
 - Each troubleshooting heading names the symptom or error text the reader sees.
 - Every project term matches `GLOSSARY.md`.
-- Every relative link resolves: the linked file exists (`test -f <path>`), and each anchor matches a heading in that file.
+- Every relative link outside HTML comments resolves: the linked file exists (`test -f <path>`), and each anchor matches a heading in that file. When you rename or remove a heading, search all docs for links to its old anchor.
+- Every table starts with a header row and a `|---|` line. Without them, the rows render as one paragraph, and the linters do not report it.
 - `docs/README.md` links to every other doc in the doc map, and `README.md` links to `docs/README.md`.
-- Each feature page has a `## Related topics` section.
+- Each feature page has `## Related topics`, followed only by `## Troubleshooting`, if there is one.
 
 Done when: every item holds or does not apply, and your report names each item that fails or does not apply, and why.
 
@@ -101,13 +125,27 @@ Navigate by feature, not by document type: everything about one feature lives on
 | `docs/<overview>.md` | Optional overview, for a tool with a flow of three or more steps. See [Overview page](#overview-page). |
 | `docs/cli.md` | For a command-line tool: every command, flag, and exit code. |
 | `docs/<feature>.md` | One page per feature: concept, tasks, reference, related topics, troubleshooting. |
-| `CONTRIBUTING.md` | Development setup, tests and lint, repository-specific contributor tasks, the pull request checklist, and review and approval. |
+| `docs/adr/NNNN-slug.md` | Optional decision records. Use them when the repository already keeps decision records, or the user asks for one. One decision per file, when it is hard to reverse, surprising without context, and a real trade-off. Write a record only when the reason is known. If the `domain-modeling` skill is installed, use it to write the record. |
+| `docs/<records>/` | Optional folders of [records](#records), such as research findings or test results. |
+| `CONTRIBUTING.md` | Development setup, tests and lint, repository-specific contributor tasks, where docs and other material go, the pull request checklist, and review and approval. |
 | `ARCHITECTURE.md` | Bird's eye view, code map, invariants, boundaries, cross-cutting concerns. |
 | `SECURITY.md` | Private vulnerability reporting, response timeline, supported versions, disclosure. |
 | `MAINTAINERS.md` | Who maintains the project and which areas each person owns. |
 | `GLOSSARY.md` | Project terms, in the format of `assets/GLOSSARY-FORMAT.md`. |
 
+In a repository with several packages or plugins, the root `README.md` lists them and links to each one's README. Install steps go in each package's README.
+
 Docs describe current behavior. What changed goes in release notes and pull request descriptions, instead of a `CHANGELOG.md`.
+Keep plans, designs, and proposals for work not built yet out of the user docs. Put them where the project keeps plans: an issue by default.
+
+### Records
+
+Some files in `docs/` are records, not user pages: research findings or test results, each true on a stated date.
+
+- Keep a record's wording as it is: the writing rules do not apply to it. Change a record only when it becomes wrong, and update its date.
+- Delete a record when the feature it is about is removed.
+- Give each records folder a `README.md` that says what the folder is for and which rules apply. Leave out a list of its files, because the list goes stale with each new file.
+- Link records folders from `CONTRIBUTING.md`, not from `docs/README.md`. Users of the tool do not need them.
 
 ### Overview page
 
@@ -135,11 +173,13 @@ A page follows this order: concept, then tasks and reference, then `## Related t
 
 ## Page rules
 
-- Open every page with one or two sentences on what it is for, so a reader who lands on it directly knows where they are.
-- Put a runnable command within the first 30 lines. Explain after the reader has something working.
+- Open every page with one or two sentences on what it is for.
+- A feature page leaves how the tool works to the overview. When there is an overview, link from the opening to the step the feature belongs to. For example: "For where custom rules fit in a run, see How the tool works". Lookup pages, such as a CLI reference, skip that link.
+- Within the first 30 lines, show the first thing the reader does. It can be a command to run, code to paste, a file to create, or an install step. Explain after the reader has something working.
 - Link a project term or feature to the page that explains it at its first mention on a page. Later mentions stay plain text, so links do not crowd the page.
 - Use headings that name the content, for example "Rule file keys" instead of "Overview" or "Details".
 - Write one `# Title` per file as plain Markdown, with no front matter.
+- Name a feature page after its feature, with a noun, for example "Custom rules". A page that holds only one task takes the task's title, for example "Run the tool in CI".
 - Number ordered steps with `1.` on every item, so reordering needs no renumbering.
 
 ## Differences from the GitLab guidelines
@@ -169,10 +209,26 @@ Two more differences:
 1. Keep sentences to 25 words or fewer. Short sentences are the one rule all controlled languages share, and the GitLab lint checks it.
 1. State requirements with "must" or "must not", recommendations with "should", and options with "can". These words have fixed meanings; phrases like "need to" or "ideally" leave the obligation unclear.
 1. Name exact values: the command, flag, path, file name, field name, or exit code. Vague instructions make agents guess.
-1. Show the expected output for every task whose result the reader must check. Give every non-obvious rule a one-sentence reason. Readers compare against examples, and reasons let them apply a rule to a new case.
+1. Show the expected output for every task whose result the reader must check. When the output is short or looks incomplete, say why in the line before it, instead of a bare "Example output:". Give every non-obvious rule a one-sentence reason. Readers compare against examples, and reasons let them apply a rule to a new case.
 1. For each config file the project reads, give a reference of every key: whether it is required, its allowed values, and its default. Readers guess keys that appear only in examples.
 1. For each state, label, or code the project prints or returns, say what it means and what the reader should do next. Readers cannot act on output they cannot interpret.
-1. Spell out an acronym at its first use on each page, in the form `Software Composition Analysis (SCA)`. Put an acronym that is a code value, such as a field name, in backticks. Readers may not know the acronym, and the Vale `Uppercase` rule accepts it after the first use.
+1. Spell out an acronym at its first use on each page, in the form `Software Composition Analysis (SCA)`. Put an acronym that is a code value, such as a field name, in backticks. Readers may not know the acronym, and the Vale `Uppercase` rule accepts it after the first use. If a heading would hold the first use, keep the acronym out of it, and spell it out in the first sentence below.
+1. Give the count of a list that can grow, such as supported formats or built-in checks, only on the page that holds the list. Other pages link to the list. This includes words that fix a count, such as "both", "either", or "all three". Then a change to the list needs one edit.
+1. When a doc asks the reader for information, such as a version or a log, say how to get it. Readers cannot send what they cannot find.
+
+## Sentence check
+
+Read each sentence you wrote once, and delete or fix a sentence that:
+
+1. Uses a term the reader has not seen, without defining or linking it.
+1. Describes the feature before the reader's problem.
+1. States a fact that another page owns, or that this page already states. Link to the other page, or delete the repeat.
+1. Restates the heading, an example, or a default, so the reader does nothing different.
+1. Uses internal code words for what the reader sees, such as "plans", "selected", or "subject".
+1. Names one thing with a second term.
+1. Holds more than one fact.
+1. Repeats an example that shows the same output shape as another.
+1. Uses a category word where the exact text exists, such as "unsupported characters" for `:`, `%`, or `$`.
 
 ## Improving this skill
 

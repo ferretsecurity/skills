@@ -3,6 +3,14 @@
 <Concept: one or two paragraphs. What the feature is and when a reader needs it.>
 To <main task>, see [<task title>](#<task-anchor>).
 
+<!-- Add this line only when the repository has an overview page:
+For where <feature> fits in <the tool's flow>, see [<overview step>](<overview>.md#<step-anchor>). -->
+
+<!-- Add this table only when the page has three or more tasks:
+| When you want to | Task | Flag |
+|------------------|------|------|
+| <Situation the reader is in> | [<Task title>](#<task-anchor>) | `<flag>` | -->
+
 ## <Task title: verb + noun>
 
 <Optional: one sentence on when to do this task.>
