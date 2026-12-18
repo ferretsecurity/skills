@@ -29,7 +29,7 @@ To set up the environment:
 <lint command>
 ```
 
-## <Repository-specific task: verb + noun, for example "Add a detector">
+## <Repository-specific task: verb + noun, for example "Add a rule">
 
 Prerequisites:
 

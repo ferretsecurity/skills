@@ -1,10 +1,10 @@
 # <Feature name>
 
-<Concept: one or two paragraphs. What the feature is and when a reader needs it.>
+<Opening: start with what this page is for, in one or two sentences. Then what the feature is and when a reader needs it.>
 To <main task>, see [<task title>](#<task-anchor>).
 
 <!-- Add this line only when the repository has an overview page:
-For where <feature> fits in <the tool's flow>, see [<overview step>](<overview>.md#<step-anchor>). -->
+For where <feature> fits in <the project's flow>, see [<overview step>](<overview>.md#<step-anchor>). -->
 
 <!-- Add this table only when the page has three or more tasks:
 | When you want to | Task | Option |
