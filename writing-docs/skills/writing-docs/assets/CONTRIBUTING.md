@@ -40,6 +40,18 @@ To <task>:
 1. <One action, naming the exact file or directory.>
 1. <One action.>
 
+<!-- Add this section when the repository keeps material other than user docs, such as plans, decision records, or research:
+## Document a change
+
+Docs describe <name> as it works now.
+Add each new user page to the index in [`docs/README.md`](docs/README.md).
+Other material goes in these places:
+
+| Content | Location |
+|---------|----------|
+| Plans, designs, and proposals for work that is not built yet | <An issue in the issue tracker, with its URL> |
+| <Kind of material, for example decision records> | <Folder, for example `docs/adr/`> | -->
+
 ## Pull request checklist
 
 - [ ] Tests are added or updated, and `<test command>` passes.
