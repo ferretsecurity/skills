@@ -1,17 +1,18 @@
 ---
 name: writing-prs
-description: Write a pull request title and description from the repository's pull request template. Use when opening a pull request, or writing or revising a pull request description.
+description: Write a GitHub pull request title and description from the repository's pull request template. Use when opening a pull request, or writing or revising a pull request description.
 ---
 
 # Writing pull requests
 
 A pull request description is written for its reviewer, and for anyone who later reads the merged commit.
-The sections come from the pull request template. This skill is the procedure for filling them, so it names no sections itself.
+The sections come from the pull request template. This skill is the procedure for filling them.
 
 ## Steps
 
 ### 1. Find the template
 
+On another host, such as GitLab, ask the user where the template is, and skip the `gh` commands.
 Look in the repository first. GitHub reads the first of these, with any letter case:
 
 1. `.github/pull_request_template.md`
@@ -20,11 +21,15 @@ Look in the repository first. GitHub reads the first of these, with any letter c
 1. A file in `.github/PULL_REQUEST_TEMPLATE/`. If there are several, ask the user which one.
 
 If the repository has none, GitHub uses the organization default.
-Get `<owner>` from `git remote get-url origin`, then read the same paths from the owner's `.github` repository, for example:
+Get `<owner>` from `git remote get-url origin`, then read each of the paths above from the owner's `.github` repository.
+With `gh`, which can also read private repositories:
 
 ```shell
-curl -sfL "https://raw.githubusercontent.com/<owner>/.github/HEAD/pull_request_template.md"
+gh api "repos/<owner>/.github/contents/<path>" --jq .content | base64 -d
 ```
+
+Without `gh`, use `curl -sfL "https://raw.githubusercontent.com/<owner>/.github/HEAD/<path>"`.
+When `gh` fails with an error other than `Not Found`, tell the user that the organization template could not be read. `curl` reports a private repository as not found, so when `curl` finds nothing, say that it cannot read private repositories.
 
 If neither has a template, ask the user which sections to use.
 
@@ -33,9 +38,10 @@ Done when: you have the template text and know which file it came from.
 ### 2. Collect the facts
 
 1. Find the base branch the pull request merges into. If it is unclear, ask.
-1. List the commits and files: `git log --oneline <base>..HEAD` and `git diff --stat <base>..HEAD`.
+1. Run `git fetch origin <base>`, so the comparison uses the base branch as it is on the remote.
+1. List the commits and files: `git log --oneline origin/<base>..HEAD` and `git diff --stat origin/<base>..HEAD`.
 1. Find the issue it fixes or updates, if any.
-1. Note each check you ran and what you saw. Run the project's tests now if nothing has run since the last commit.
+1. List each check you ran in this session and what you saw. If you ran none, ask the user whether to run the tests, and name the command from `CONTRIBUTING.md`.
 1. Read the repository's pull request checklist, if `CONTRIBUTING.md` has one.
 
 Done when: you can name the reason for every file in the diff.
@@ -47,13 +53,13 @@ Done when: you can name the reason for every file in the diff.
 - When a section does not apply, write one line that says why. Delete a section only when its hint says it is optional.
 - Scale the text to the change: one sentence for a one-line fix, tables for many files or commits.
 - Under the section about checks, list the commands you ran and what you saw. Leave out what CI runs.
-- If the `writing-docs` skill is installed, apply its writing rules to the text.
+- If the `writing-docs` skill is installed, read only its "Writing rules" section, and apply those rules to the text. Don't run its steps or change any file.
 
 Done when: no hint text is left, and every section has content or a reason.
 
 ### 4. Write the title
 
-Match the form of the base branch's recent commit subjects: `git log --format=%s -20 <base>`.
+Match the form of the base branch's recent commit subjects: `git log --no-merges --format=%s -20 origin/<base>`.
 Keep the title to 72 characters or fewer. With squash merge, it becomes the commit subject on the base branch.
 
 Done when: the title has the same form as the recent subjects and 72 characters or fewer.
@@ -69,10 +75,17 @@ Done when: you checked each claim in this session.
 ### 6. Hand over
 
 Show the user the title and the body.
-Open the pull request only when the user asks, with the body in a file:
+Open the pull request only when the user asks.
+Write the body to a file outside the repository, for example in a temporary directory, so it is not committed:
 
 ```shell
-gh pr create --title "<title>" --body-file <file>
+gh pr create --base <base> --title "<title>" --body-file <file>
+```
+
+To revise an open pull request, show the user the new title and body, and update it only when the user asks:
+
+```shell
+gh pr edit <number> --title "<title>" --body-file <file>
 ```
 
 Done when: the user has the title and body, or the pull request is open at their request.

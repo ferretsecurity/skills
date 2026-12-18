@@ -1,8 +1,8 @@
 # writing-docs
 
-A Claude Code plugin with one skill, `writing-docs`. It writes and edits repository docs: `README.md`, the docs index `docs/README.md`, an overview page, feature pages in `docs/`, decision records in `docs/adr/`, `CONTRIBUTING.md`, `ARCHITECTURE.md`, `SECURITY.md`, `MAINTAINERS.md`, and `GLOSSARY.md`.
+A Claude Code plugin with one skill, `writing-docs`. It writes, edits, and audits repository docs: `README.md`, the docs index `docs/README.md`, an overview page, feature pages in `docs/`, decision records in `docs/adr/`, `CONTRIBUTING.md`, `ARCHITECTURE.md`, `SECURITY.md`, `MAINTAINERS.md`, and `GLOSSARY.md`.
 
-The skill follows the [GitLab documentation guidelines](https://docs.gitlab.com/development/documentation/), with the differences that a repository needs. It has templates for each file in `skills/writing-docs/assets/`, and lint configs in `skills/writing-docs/lint/`.
+The skill follows the [GitLab documentation guidelines](https://docs.gitlab.com/development/documentation/), with the differences that a repository needs. It has templates in `skills/writing-docs/assets/`, and lint configs in `skills/writing-docs/lint/`. Rules for specific files and tasks, such as the glossary rules, are in `skills/writing-docs/references/`.
 
 ## Install
 
@@ -62,6 +62,13 @@ To report how existing docs meet the skill without changing them, ask Claude to 
 ## Related
 
 - [writing-prs](../writing-prs/README.md): when `writing-docs` is installed, `writing-prs` applies its writing rules to pull request text.
+
+## Sources
+
+- GitLab: [topic types](https://docs.gitlab.com/development/documentation/topic_types/), [style guide](https://docs.gitlab.com/development/documentation/styleguide/), [word list](https://docs.gitlab.com/development/documentation/styleguide/word_list/)
+- Glossary format: [mattpocock/skills GLOSSARY-FORMAT.md](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md), copied in `skills/writing-docs/assets/`
+- Architecture template: [matklad, ARCHITECTURE.md](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html)
+- Security, maintainers, and contributing templates: [CNCF project template](https://github.com/cncf/project-template)
 
 ## License
 
