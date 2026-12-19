@@ -48,3 +48,6 @@ Thumbs.db
 temp.*
 temp/
 *.log
+
+# ── Eval results ───────────────────────────────
+*/evals/results/
