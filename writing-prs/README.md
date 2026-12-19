@@ -2,7 +2,7 @@
 
 A Claude Code plugin with one skill, `writing-prs`. It writes a GitHub pull request title and description from the repository's pull request template. Without one, it uses the organization default in the owner's `.github` repository.
 
-The skill has no sections of its own: it follows the template. If neither the repository nor the organization has a template, the skill asks you which sections to use. For ferretsecurity, the organization template is [`ferretsecurity/.github/pull_request_template.md`](https://github.com/ferretsecurity/.github/blob/main/pull_request_template.md).
+The skill has no sections of its own: it follows the template. If neither the repository nor the organization has a template, the skill uses its [bundled template](skills/writing-prs/assets/pull_request_template.md). For ferretsecurity, the organization template is [`ferretsecurity/.github/pull_request_template.md`](https://github.com/ferretsecurity/.github/blob/main/pull_request_template.md).
 
 ## Install
 

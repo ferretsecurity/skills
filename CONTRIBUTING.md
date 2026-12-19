@@ -98,7 +98,9 @@ Users get a plugin from the `main` branch, so each merged version change is a re
    gh release create <plugin>--v<version> --generate-notes --notes-start-tag <plugin>--v<previous-version>
    ```
 
-   For the first release of a plugin, leave out `--notes-start-tag`. Without it, the notes start from the latest release of any plugin.
+   The notes list the merged pull requests for every plugin, not only this one.
+
+   For the first release of a plugin, write the notes yourself and pass them with `--notes-file <file>` instead of `--generate-notes`. Without a start tag, GitHub starts the notes from the latest release of any plugin. When that release is on the same commit, the notes are empty.
 
 ## Pull request checklist
 
