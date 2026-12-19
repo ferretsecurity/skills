@@ -21,6 +21,8 @@ config:
   no-duplicate-heading:             # MD024
     siblings_only: true
   no-emphasis-as-heading: false     # MD036
+  no-hard-tabs:                     # MD010
+    code_blocks: false
   no-inline-html: false             # MD033
   no-trailing-punctuation:          # MD026
     punctuation: ".,;:!。，；：！"

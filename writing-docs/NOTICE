@@ -12,7 +12,8 @@ This plugin includes material from other projects. Each part keeps its own licen
 
 2. skills/writing-docs/lint/.markdownlint-cli2.yaml
    Copied from the root of gitlab-org/gitlab at the same commit, with MD055 and
-   MD056 disabled. Copyright GitLab Inc. MIT License.
+   MD056 disabled, and MD010 not applied to code blocks. Copyright GitLab Inc.
+   MIT License.
 
 3. skills/writing-docs/assets/GLOSSARY-FORMAT.md
    Copied unchanged from mattpocock/skills,
