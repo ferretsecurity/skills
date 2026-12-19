@@ -1,0 +1,18 @@
+# CLAUDE.md
+
+Guidance for coding agents working in this repository. `AGENTS.md` is a symlink to this file.
+
+## What this repository is
+
+The `ferretsecurity-skills` Claude Code plugin marketplace. `.claude-plugin/marketplace.json` lists the plugins. Each plugin is a top-level folder with its skill in `skills/<skill>/`. The plugins are Markdown instructions, templates, and lint configs, so there is no build.
+
+## Before you change a plugin
+
+- Follow [CONTRIBUTING.md](CONTRIBUTING.md): the version rule, the checks, the local test, and the pull request checklist.
+- For a rule change in a skill, add or update an eval case that shows the change, as described in [Run the evals](CONTRIBUTING.md#run-the-evals).
+
+## Before you change docs or open a pull request
+
+- To change `README.md`, a plugin README, `CONTRIBUTING.md`, or another root doc, use the `writing-docs` skill. To write a pull request description, use the `writing-prs` skill. Both are plugins in this repository: install them as described in [README.md](README.md).
+- Docs describe the plugins as they work now. Plans go in an issue.
+- If a skill is not installed, tell the user, and run the linters as described in [Run checks](CONTRIBUTING.md#run-checks) before you finish.
