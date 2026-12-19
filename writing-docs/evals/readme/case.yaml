@@ -1,0 +1,44 @@
+schema_version: "1.1"
+name: readme
+description: "A new README follows the README template: Install and Quick start sections, a prerequisites list, real command output, and 150 lines or fewer."
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: Write a README for this repository.
+  max_turns: 40
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, "Bash(git:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(python3:*)", "Bash(vale:*)", "Bash(awk:*)", "Bash(wc:*)"]
+graders:
+  - name: skill-loaded
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?writing-docs"'
+  - name: readme-written
+    type: file_exists
+    path: README.md
+  - name: at-most-150-lines
+    type: regex
+    pattern: '^(?:[^\n]*\n){151}'
+    match: not_contains
+    target: { source: file, path: README.md }
+  - name: install-and-quick-start
+    type: regex
+    pattern: '^## Install\s*$[\s\S]*^## Quick start\s*$'
+    flags: m
+    target: { source: file, path: README.md }
+  - name: prerequisites-list
+    type: regex
+    pattern: '^Prerequisites:'
+    flags: m
+    target: { source: file, path: README.md }
+  - name: first-command-early
+    type: llm
+    focus: { source: file, path: README.md }
+    criteria: |
+      PASS if a command the reader runs, such as `python3 wordcount.py sample.txt`, appears within the first 30 lines of the file.
+      FAIL if the first runnable command appears after line 30, or the file has no runnable command.
+  - name: real-output
+    type: llm
+    focus: { source: file, path: README.md }
+    criteria: |
+      PASS if the file shows the output of at least one command, and that output matches what the command prints for the files in this repository. For example, `python3 wordcount.py sample.txt` prints `6`.
+      FAIL if the file shows no command output, or shows output that does not match, such as a made-up number.

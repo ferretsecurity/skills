@@ -49,7 +49,41 @@ The plugin loads for this session only.
 
 To check that the session uses your checkout, ask Claude Code to load the skill. The base directory it shows must be in your checkout, for example `<checkout>/writing-docs/skills/writing-docs`. The local copy loads even when the same plugin is installed from the marketplace.
 
-To check that a rule change changes what the agent does, run the same request twice in a scratch repository. Run it once with the installed plugin, and once with `--plugin-dir`. Compare the two results.
+To check that a rule change changes what the agent does, add a case for the rule and [run the evals](#run-the-evals).
+
+## Run the evals
+
+Evals are automatic tests for a plugin. Each case in `<plugin>/evals/` builds a small repository, gives the agent a task, and checks the result. Each case runs 3 times with the plugin and 3 times without it, so the results show what the plugin changes.
+
+Prerequisites:
+
+- Claude Code 2.1.269 or later. Older versions print "`plugin eval` is currently in early access" and run nothing. To update, run `claude update`.
+- On Linux, `bubblewrap` and `socat`, for the sandbox that runs the agent's shell commands. On Ubuntu, run `sudo apt-get install bubblewrap socat`.
+- On Ubuntu 24.04, an AppArmor profile for `bubblewrap`. Without it, the run stops with "Ubuntu's AppArmor restriction on user namespaces stops bubblewrap here". For the profile, see [Sandbox troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting).
+
+Every run counts against your Claude plan usage or API bill. `--max-cost-usd` stops the run at that list-price total.
+
+1. From the repository root, run the evals for one plugin:
+
+   ```shell
+   claude plugin eval ./<plugin> --scaffold --ablation with-without --trust-plugin --max-cost-usd 10 \
+     --allow-tools Write Edit "Bash(git:*)" "Bash(gh api:*)" "Bash(curl:*)" "Bash(ls:*)" "Bash(cat:*)" \
+     "Bash(python3:*)" "Bash(vale:*)" "Bash(awk:*)" "Bash(wc:*)"
+   ```
+
+   `--scaffold` runs each case's `scaffold.sh`, which builds the test repository. `--allow-tools` must list every tool in the `allowed_tools` of the cases. Without `--ablation with-without`, a run by path skips the runs without the plugin.
+
+1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example output for writing-prs, from a run with `--runs 1`:
+
+   ```plaintext
+   CASE           WITH  W/OUT Δ      RUNS COST    NOTES
+   no-template    1.00  0.00  +1.00  2    $0.29
+   repo-template  1.00  0.50  +0.50  2    $0.28
+   ```
+
+   A `WITH` score below 1.00 means a check failed with the plugin. The command exits with code 1.
+
+To add a case, copy a case folder in `<plugin>/evals/` and change its `case.yaml` and `scaffold.sh`. For the case format and the checks you can use, see [Plugin evals](https://code.claude.com/docs/en/plugin-evals). The tool writes results to `<plugin>/evals/results/`, which git ignores.
 
 ## Add a plugin
 
