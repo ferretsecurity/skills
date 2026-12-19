@@ -8,7 +8,6 @@ raw-tool-output/
 *.local*
 PLAN.md
 PLAN_global.md
-CLAUDE.md
 
 # ── Python ─────────────────────────────────────
 *.pyc
