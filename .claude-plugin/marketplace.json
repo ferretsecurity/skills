@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "writing-prs",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "description": "Write pull request titles and descriptions from the repository or organization pull request template.",
       "source": "./writing-prs"
     },

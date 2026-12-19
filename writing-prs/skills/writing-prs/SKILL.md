@@ -29,9 +29,11 @@ gh api "repos/<owner>/.github/contents/<path>" --jq .content | base64 -d
 ```
 
 Without `gh`, use `curl -sfL "https://raw.githubusercontent.com/<owner>/.github/HEAD/<path>"`.
-When `gh` fails with an error other than `Not Found`, tell the user that the organization template could not be read. `curl` reports a private repository as not found, so when `curl` finds nothing, say that it cannot read private repositories.
+When `gh` reports `Not Found` for every path, the organization has no template.
+When `gh` fails with another error, tell the user that the organization template could not be read. `curl` reports a private repository as not found, so when `curl` finds nothing, say that it cannot read private repositories.
+In these two failure cases, the organization can have a template you cannot see: ask the user whether to use the bundled template.
 
-If neither has a template, ask the user which sections to use.
+If neither has a template, or the user on another host has none, use the bundled template: `assets/pull_request_template.md` in this skill's base directory. In your report, say that the sections came from it.
 
 Done when: you have the template text and know which file it came from.
 
