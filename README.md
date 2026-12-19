@@ -1,13 +1,26 @@
 # ferretsecurity skills
 
-Claude Code plugins for security engineering work: audits, research, vulnerability detection, and the docs and pull requests around them.
+Claude Code plugins from ferretsecurity.
 Add the marketplace once, then install the plugins you need.
 
 ## Add the marketplace
 
-```shell
-claude plugin marketplace add ferretsecurity/skills
-```
+Prerequisites:
+
+- Claude Code
+
+1. Add the marketplace:
+
+   ```shell
+   claude plugin marketplace add ferretsecurity/skills
+   ```
+
+1. Check it with `claude plugin marketplace list`. Claude Code names the marketplace `ferretsecurity-skills`, and the plugin install commands use that name:
+
+   ```plaintext
+     ❯ ferretsecurity-skills
+       Source: GitHub (ferretsecurity/skills)
+   ```
 
 ## Plugins
 

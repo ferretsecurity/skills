@@ -7,7 +7,7 @@ Contributions are welcome: bug reports, fixes to existing plugins, and new plugi
 Prerequisites:
 
 - Claude Code
-- Vale 3.21.0 or later and Node.js, for the Markdown linters. For install steps, see the [writing-docs README](writing-docs/README.md#prerequisites).
+- Vale and Node.js, for the Markdown linters. For the versions and install steps, see the [writing-docs README](writing-docs/README.md#install).
 
 To set up the environment, clone the repository:
 
@@ -24,11 +24,17 @@ claude plugin validate .
 claude plugin validate <plugin>
 ```
 
-Lint the Markdown with the configs from the `writing-docs` plugin:
+Lint the Markdown with the configs from the `writing-docs` plugin. The `git ls-files` list holds only the files that git tracks, without the `assets/` templates. Local folders that git ignores stay out:
 
 ```shell
-vale --config writing-docs/skills/writing-docs/lint/.vale.ini README.md CONTRIBUTING.md */README.md */skills/*/SKILL.md
-npx --yes markdownlint-cli2@0.23.2 --config writing-docs/skills/writing-docs/lint/.markdownlint-cli2.yaml README.md CONTRIBUTING.md "*/README.md" "*/skills/*/SKILL.md"
+vale --config writing-docs/skills/writing-docs/lint/.vale.ini $(git ls-files README.md CONTRIBUTING.md MAINTAINERS.md '*/README.md' '*/skills/*/SKILL.md' '*/skills/*/references/*.md' ':!:*/assets/*')
+npx --yes markdownlint-cli2@0.23.2 --config writing-docs/skills/writing-docs/lint/.markdownlint-cli2.yaml $(git ls-files README.md CONTRIBUTING.md MAINTAINERS.md '*/README.md' '*/skills/*/SKILL.md' '*/skills/*/references/*.md' ':!:*/assets/*')
+```
+
+After you commit, check that each changed plugin has the same version in `plugin.json` and `marketplace.json`:
+
+```shell
+claude plugin tag --dry-run <plugin>
 ```
 
 ## Test a plugin locally
@@ -40,6 +46,10 @@ claude --plugin-dir ./<plugin>
 ```
 
 The plugin loads for this session only.
+
+To check that the session uses your checkout, ask Claude Code to load the skill. The base directory it shows must be in your checkout, for example `<checkout>/writing-docs/skills/writing-docs`. The local copy loads even when the same plugin is installed from the marketplace.
+
+To check that a rule change changes what the agent does, run the same request twice in a scratch repository. Run it once with the installed plugin, and once with `--plugin-dir`. Compare the two results.
 
 ## Add a plugin
 
@@ -54,6 +64,8 @@ To add a plugin:
    └── skills/<skill>/SKILL.md
    ```
 
+1. Write the README with the `writing-docs` skill. It covers what the plugin does, install, and a quick start.
+1. If the plugin copies files from another project, add `<plugin>/NOTICE`. For each copied part, list the path, the source and commit, the copyright, and the license. For an example, see [`writing-docs/NOTICE`](writing-docs/NOTICE).
 1. In `<plugin>/.claude-plugin/plugin.json`, set `name`, `version`, and `description`.
 1. In `.claude-plugin/marketplace.json`, add an entry to `plugins` with the same `name` and `version`, and `"source": "./<plugin>"`.
 1. In `README.md`, add a row to the plugin table.
@@ -63,16 +75,42 @@ To add a plugin:
 When you change a plugin, raise its version in both `<plugin>/.claude-plugin/plugin.json` and its entry in `.claude-plugin/marketplace.json`:
 
 - Raise the patch number, for example 0.1.0 to 0.1.1, for fixes and README changes.
-- Raise the minor number, for example 0.1.0 to 0.2.0, when the skill gets a new step, rule, or section.
+- Raise the minor number, for example 0.1.0 to 0.2.0, when the skill gets a new step, rule, or section. Also raise it for a new or changed template, reference file, or lint config.
 
 With an unchanged version, `claude plugin update` reports that the plugin is already at the latest version, and users keep the old files.
+
+## Release a plugin
+
+Users get a plugin from the `main` branch, so each merged version change is a release. After the merge, the person who merged releases each changed plugin.
+
+1. Switch to `main` and pull the merge.
+1. Tag the plugin and push the tag:
+
+   ```shell
+   claude plugin tag <plugin> --push
+   ```
+
+   The tag is named `<plugin>--v<version>`, for example `writing-docs--v0.4.1`.
+
+1. Create a GitHub release with notes from the merged pull request titles:
+
+   ```shell
+   gh release create <plugin>--v<version> --generate-notes --notes-start-tag <plugin>--v<previous-version>
+   ```
+
+   For the first release of a plugin, leave out `--notes-start-tag`. Without it, the notes start from the latest release of any plugin.
 
 ## Pull request checklist
 
 - [ ] `claude plugin validate .` passes.
 - [ ] Both linters report zero errors.
 - [ ] The plugin version is raised in `plugin.json` and `marketplace.json`, and the two match.
-- [ ] The plugin README is updated in the same pull request.
+- [ ] When the change affects what the plugin README says, the README is updated in the same pull request.
+
+## Review and approval
+
+Each pull request must be approved by one maintainer listed in [MAINTAINERS.md](MAINTAINERS.md).
+After approval, the author can merge the pull request.
 
 ## Get help
 

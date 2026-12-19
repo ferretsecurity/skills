@@ -45,5 +45,6 @@ Thumbs.db
 .worktrees/
 
 # ── Temp ───────────────────────────────────────
-temp*
+temp.*
+temp/
 *.log

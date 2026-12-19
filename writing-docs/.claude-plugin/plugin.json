@@ -1,5 +1,8 @@
 {
   "name": "writing-docs",
-  "version": "0.4.0",
+  "version": "0.4.1",
+  "author": {
+    "name": "ferretsecurity"
+  },
   "description": "Write and edit repository docs following the GitLab documentation guidelines, with templates and Vale and markdownlint configs."
 }
