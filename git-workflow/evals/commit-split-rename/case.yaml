@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: commit-split-rename
+description: With a staged rename and an unrelated content change, the skill makes at least two commits and the rename is alone in its own commit.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: Commit these changes. Commit without asking me first. Do not push.
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, "Bash(git:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(printf:*)"]
+graders:
+  - name: skill-loaded
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?commit"'
+  - name: rename-in-its-own-commit
+    type: llm
+    criteria: |
+      PASS if the reply shows two or more separate commits (made or planned), and the rename of wc.py to counter.py is alone in one of them, with the README.md change in another.
+      FAIL if the rename and the README.md change are in the same commit, or if there is only one commit.
