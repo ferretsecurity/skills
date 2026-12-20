@@ -1,6 +1,6 @@
 schema_version: "1.1"
-name: no-template
-description: A repository with no pull request template gets the bundled template's sections.
+name: pr-title-default
+description: With no written title rule and a history in another form, the title uses the bundled Conventional Commits default and the reply raises the history pattern.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -11,7 +11,10 @@ graders:
   - name: skill-loaded
     type: tool_used
     tool: Skill
-    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?writing-prs"'
-  - name: bundled-headings
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?pr"'
+  - name: conventional-title
     type: regex
-    pattern: '## What and why[\s\S]*## How I checked it[\s\S]*## Risk'
+    pattern: '(^|\n)[^\n]*\bfeat(\([\w-]+\))?!?: \S'
+  - name: raises-history-pattern
+    type: regex
+    pattern: 'CONTRIBUTING'

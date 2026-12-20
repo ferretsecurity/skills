@@ -1,6 +1,10 @@
 ## What and why
 
-_What this pull request changes and why. A reviewer who reads only this section should understand it. End with `Fixes #<issue>` or `Updates #<issue>` if there is one._
+_What this pull request changes and why. A reviewer who reads only this section should understand it._
+
+## Related issues
+
+_`Fixes #<n>` closes the issue when this pull request merges into the default branch. `Refs #<n>` only links it. Write "None" if there is no issue._
 
 ## How I checked it
 
@@ -8,7 +12,11 @@ _The commands you ran and what you saw, for example test output before and after
 
 ## Risk
 
-_One line each: can a revert undo it, and who is affected (users, output format, other repositories, or nobody)?_
+_One line each. Can a revert undo it? Does it break something users depend on, such as a flag, an output field, or a config key? Who is affected: users, other repositories, or nobody?_
+
+## Release note
+
+_One line for users who upgrade: what they will notice, in their words. Write "None" for changes users do not see, such as tests, CI, or refactoring. The release skill collects these lines._
 
 ## Notes for reviewers
 

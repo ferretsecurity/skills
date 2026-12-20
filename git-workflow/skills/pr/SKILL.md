@@ -1,12 +1,14 @@
 ---
-name: writing-prs
-description: Write a GitHub pull request title and description from the repository's pull request template. Use when opening a pull request, or writing or revising a pull request description.
+name: pr
+description: Write a GitHub pull request title, description, and fields from the repository's pull request template. Use when opening a pull request, or writing or revising a pull request description.
 ---
 
 # Writing pull requests
 
 A pull request description is written for its reviewer, and for anyone who later reads the merged commit.
 The sections come from the pull request template. This skill is the procedure for filling them.
+
+Before step 1, read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it. The rule numbers below refer to that file.
 
 ## Steps
 
@@ -42,7 +44,7 @@ Done when: you have the template text and know which file it came from.
 1. Find the base branch the pull request merges into. If it is unclear, ask.
 1. Run `git fetch origin <base>`, so the comparison uses the base branch as it is on the remote.
 1. List the commits and files: `git log --oneline origin/<base>..HEAD` and `git diff --stat origin/<base>..HEAD`.
-1. Find the issue it fixes or updates, if any.
+1. Find the issue it fixes or updates, if any. Write `Fixes #<n>` when the pull request merges into the default branch, else `Refs #<n>`. Write "None" when there is no issue.
 1. List each check you ran in this session and what you saw. If you ran none, ask the user whether to run the tests, and name the command from `CONTRIBUTING.md`.
 1. Read the repository's pull request checklist, if `CONTRIBUTING.md` has one.
 
@@ -52,42 +54,66 @@ Done when: you can name the reason for every file in the diff.
 
 - Keep the template's headings and their order.
 - Under each heading, follow its hint, then replace the hint with your text.
-- When a section does not apply, write one line that says why. Delete a section only when its hint says it is optional.
+- When a section does not apply, write one line that says why.
+- If the template has a "Release note" section, write one line for users who upgrade, or "None". Never delete that section: "None" tells the release skill that the change has no user effect.
+- Delete any other section only when its hint says it is optional.
 - Scale the text to the change: one sentence for a one-line fix, tables for many files or commits.
-- Under the section about checks, list the commands you ran and what you saw. Leave out what CI runs.
-- If the `writing-docs` skill is installed, read only its "Writing rules" section, and apply those rules to the text. Don't run its steps or change any file.
+- Under the section about checks, list the commands you ran and what you saw. Leave out what CI runs. When the pull request adds a test for a bug, say that the test fails without the fix.
+- Apply the writing rules in rule 9.
 
 Done when: no hint text is left, and every section has content or a reason.
 
 ### 4. Write the title
 
-Match the form of the base branch's recent commit subjects: `git log --no-merges --format=%s -20 origin/<base>`.
-Keep the title to 72 characters or fewer. With squash merge, it becomes the commit subject on the base branch.
+Follow rule 1:
 
-Done when: the title has the same form as the recent subjects and 72 characters or fewer.
+1. A written rule wins: `CONTRIBUTING.md`, `AGENTS.md`, or a commitlint config.
+1. Without one, use the bundled default: a Conventional Commits subject, `<type>(<scope>): <subject>`. The scope is optional. Write the subject in the imperative, start it in lowercase, and end it without a period. Add `!` after the type for a breaking change.
+1. The types are `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `chore`, `revert`, and `style`.
+1. Read `git log --no-merges --format=%s -20 origin/<base>` only as a signal. When it shows a clear different pattern, tell the user once and ask which to follow. Then suggest writing the choice into `CONTRIBUTING.md`.
 
-### 5. Check every claim
+Keep the title to 72 characters or fewer. With squash merge, it becomes the commit subject on the base branch, and longer subjects are cut off in git tools.
 
-Check every number, command, path, commit hash, and link in the title and body against its source.
-Run the command, count again, or open the file.
-Fix or delete each claim you cannot check.
+Done when: the title follows the written rule or the default, and has 72 characters or fewer.
+
+### 5. Propose fields
+
+Propose a field only when the repository already uses it. Check `CONTRIBUTING.md`, `CODEOWNERS`, and recent merged pull requests:
+
+```shell
+gh pr list --state merged --limit 20 --json labels,assignees,milestone,projectItems,latestReviews
+```
+
+Show each proposed field in the draft.
+
+- Reviewers: take them from `CODEOWNERS` or `CONTRIBUTING.md`.
+- Labels: use only labels that exist (`gh label list`), and read their descriptions. Ask the user when a description is missing or a needed label does not exist. Never create labels or milestones.
+- Draft: mark the pull request as a draft only when the user says it is not ready.
+- Assignee, milestone, and project: set them only when recent pull requests use them.
+- Auto-merge: never enable it unless the user asks.
+
+Done when: each field is in the draft, or you wrote that the repository does not use it.
+
+### 6. Check every claim
+
+Follow rule 3 for the title and the body.
 
 Done when: you checked each claim in this session.
 
-### 6. Hand over
+### 7. Hand over
 
-Show the user the title and the body.
+Follow rule 2. Show the user the title, the body, and the fields.
 Open the pull request only when the user asks.
 Write the body to a file outside the repository, for example in a temporary directory, so it is not committed:
 
 ```shell
-gh pr create --base <base> --title "<title>" --body-file <file>
+gh pr create --base <base> --title "<title>" --body-file <file> --reviewer <login> --label <name> --draft
 ```
 
-To revise an open pull request, show the user the new title and body, and update it only when the user asks:
+Pass only the flags for the fields you proposed. To revise an open pull request, show the user the new title and body, and update it only when the user asks:
 
 ```shell
-gh pr edit <number> --title "<title>" --body-file <file>
+gh pr edit <number> --title "<title>" --body-file <file> --add-reviewer <login> --add-label <name>
 ```
 
-Done when: the user has the title and body, or the pull request is open at their request.
+Done when: the user has the title, body, and fields, or the pull request is open at their request.

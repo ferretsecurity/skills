@@ -4,12 +4,15 @@
   "owner": {
     "name": "ferretsecurity"
   },
+  "renames": {
+    "writing-prs": "git-workflow"
+  },
   "plugins": [
     {
-      "name": "writing-prs",
-      "version": "0.3.1",
-      "description": "Write pull request titles and descriptions from the repository or organization pull request template.",
-      "source": "./writing-prs"
+      "name": "git-workflow",
+      "version": "0.4.0",
+      "description": "Write git workflow text: pull request titles and descriptions from the repository or organization pull request template.",
+      "source": "./git-workflow"
     },
     {
       "name": "writing-docs",

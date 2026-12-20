@@ -1,5 +1,5 @@
 schema_version: "1.1"
-name: repo-template
+name: pr-repo-template
 description: A repository with its own pull request template keeps its headings, in order, instead of the bundled ones.
 context:
   scaffold_script: scaffold.sh
@@ -11,7 +11,7 @@ graders:
   - name: skill-loaded
     type: tool_used
     tool: Skill
-    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?writing-prs"'
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?pr"'
   - name: repo-headings-in-order
     type: regex
     pattern: '## Summary[\s\S]*## Testing'

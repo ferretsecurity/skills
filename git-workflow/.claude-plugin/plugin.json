@@ -1,8 +1,8 @@
 {
-  "name": "writing-prs",
-  "version": "0.3.1",
+  "name": "git-workflow",
+  "version": "0.4.0",
   "author": {
     "name": "ferretsecurity"
   },
-  "description": "Write pull request titles and descriptions from the repository or organization pull request template."
+  "description": "Write git workflow text: pull request titles and descriptions from the repository or organization pull request template."
 }
