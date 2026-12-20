@@ -89,6 +89,8 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
 
 To add a case, copy a case folder in `<plugin>/evals/` and change its `case.yaml` and `scaffold.sh`. For the case format and the checks you can use, see [Plugin evals](https://code.claude.com/docs/en/plugin-evals). The tool writes results to `<plugin>/evals/results/`, which git ignores.
 
+The eval sandbox makes the git directory read-only, so `git commit` and `git switch -c` fail during a run. A case cannot check the commits or branches the agent makes. Grade the commands the agent runs with a `tool_used` check on `Bash`, or grade its reply.
+
 ## Add a plugin
 
 To add a plugin:
