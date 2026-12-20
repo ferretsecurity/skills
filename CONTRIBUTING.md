@@ -51,8 +51,6 @@ To check that the session uses your checkout, ask Claude Code to load the skill.
 
 To check that a rule change changes what the agent does, add a case for the rule and [run the evals](#run-the-evals).
 
-Before a release, also install the plugin from your branch and run each changed skill once in a normal session. The evals load the plugin from its folder and grant `Read`, so they cannot show the permission prompt that a read from the installed plugin causes.
-
 ## Run the evals
 
 Evals are automatic tests for a plugin. Each case in `<plugin>/evals/` builds a small repository, gives the agent a task, and checks the result. Each case runs 3 times with the plugin and 3 times without it, so the results show what the plugin changes.
@@ -139,11 +137,12 @@ Users get a plugin from the `main` branch, so each merged version change is a re
 
    For the first release of a plugin, write the notes yourself and pass them with `--notes-file <file>` instead of `--generate-notes`. Without a start tag, GitHub starts the notes from the latest release of any plugin. When that release is on the same commit, the notes are empty.
 
+1. Update the installed plugin as described in the plugin README, then run each changed skill once in a normal Claude Code session. The evals load the plugin from its folder and grant `Read`, so they cannot show the permission prompt for reads from the installed plugin. If the run fails, fix it in a new patch version.
+
 ## Pull request checklist
 
 - [ ] `claude plugin validate .` passes.
 - [ ] Both linters report zero errors.
-- [ ] For each changed skill, you ran the installed plugin once in a normal session.
 - [ ] The plugin version is raised in `plugin.json` and `marketplace.json`, and the two match.
 - [ ] When the change affects what the plugin README says, the README is updated in the same pull request.
 

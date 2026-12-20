@@ -90,7 +90,7 @@ If you set `CLAUDE_CONFIG_DIR`, write the absolute path of the plugin folder wit
 
 The plugin `writing-prs` is now the skill `pr` in `git-workflow`. The marketplace has a `renames` entry that maps `writing-prs` to `git-workflow`.
 
-After the marketplace refreshes, Claude Code moves each enabled `writing-prs` install to `git-workflow` and shows "Renamed to git-workflow" once. The command `/writing-prs:writing-prs` is now `/git-workflow:pr`.
+After the marketplace refreshes, Claude Code moves each enabled `writing-prs` install to `git-workflow`. It can show "Renamed to git-workflow" once. The command `/writing-prs:writing-prs` is now `/git-workflow:pr`.
 
 A disabled `writing-prs` install stays disabled and does not move. To use the skill, install `git-workflow` as described in [Install](#install).
 
