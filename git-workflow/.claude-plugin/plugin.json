@@ -1,0 +1,8 @@
+{
+  "name": "git-workflow",
+  "version": "0.4.0",
+  "author": {
+    "name": "ferretsecurity"
+  },
+  "description": "Write git workflow text: pull request titles and descriptions from the repository or organization pull request template."
+}

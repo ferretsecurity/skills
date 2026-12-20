@@ -79,10 +79,6 @@ To report how existing docs meet the skill without changing them, ask Claude to 
 
 1. Restart Claude Code.
 
-## Related
-
-- [writing-prs](../writing-prs/README.md): when `writing-docs` is installed, `writing-prs` applies its writing rules to pull request text.
-
 ## Sources
 
 - GitLab: [topic types](https://docs.gitlab.com/development/documentation/topic_types/), [style guide](https://docs.gitlab.com/development/documentation/styleguide/), [word list](https://docs.gitlab.com/development/documentation/styleguide/word_list/)
