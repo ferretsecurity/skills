@@ -23,7 +23,7 @@ Follow rule 1. Look for a written commit rule in:
 A written rule wins over the bundled format in step 4.
 
 Without a written rule, read `git log --no-merges --format=%s -20` only as a signal.
-When it shows a clear pattern that differs from the bundled format, tell the user once in your final reply, even when you commit without asking. Ask which to follow, and suggest writing the choice into `CONTRIBUTING.md`.
+When it shows a clear pattern that differs from the bundled format, tell the user once in your final reply. Do this even when you commit without asking. Ask which to follow, and suggest writing the choice into `CONTRIBUTING.md`.
 History can suggest a scope word. It never picks the format.
 
 Done when: you know which rule or default each message follows.
@@ -49,7 +49,7 @@ Run `git status` and `git diff`. Group the changes by purpose:
 - Put moves and renames in their own commit, so `git log --follow` and the review stay clear.
 - Each commit builds and passes the tests.
 - A test and the fix it checks go in one commit. The pull request says that the test fails without the fix.
-- Fix review comments in a new commit. Fold them into the commit they belong to with `git commit --fixup <commit>` and `git rebase -i --autosquash` only once, just before the merge, and only with the user's OK (rule 8).
+- Fix review comments in a new commit. Fold them into the commit they belong to with `git commit --fixup <commit>` and `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash <base>` only once, just before the merge, and only with the user's OK (rule 8).
 
 Stage each commit with `git add -p` or an explicit list of paths. Never stage unrelated files, secrets, or generated files you did not mean to include (rule 7).
 
