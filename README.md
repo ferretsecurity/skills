@@ -29,7 +29,7 @@ Each plugin README has its prerequisites, install and update steps, and an examp
 | Plugin | What it does |
 |--------|--------------|
 | [writing-docs](writing-docs/README.md) | Writes and edits repository docs, with templates and Vale and markdownlint configs. |
-| [git-workflow](git-workflow/README.md) | Writes git workflow text. The `pr` skill writes pull request titles, descriptions, and fields from the pull request template. |
+| [git-workflow](git-workflow/README.md) | Writes git workflow text. The `commit` skill splits changes into commits and writes commit messages and branch names. The `pr` skill writes pull request titles, descriptions, and fields from the pull request template. |
 
 ## Contributing
 

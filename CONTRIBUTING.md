@@ -67,7 +67,7 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
 
    ```shell
    claude plugin eval ./<plugin> --scaffold --ablation with-without --trust-plugin --max-cost-usd 10 \
-     --allow-tools Write Edit "Bash(git:*)" "Bash(gh api:*)" "Bash(curl:*)" "Bash(ls:*)" "Bash(cat:*)" \
+     --allow-tools Write Edit "Bash(git:*)" "Bash(gh api:*)" "Bash(curl:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(printf:*)" \
      "Bash(python3:*)" "Bash(vale:*)" "Bash(awk:*)" "Bash(wc:*)"
    ```
 
@@ -76,10 +76,13 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
 1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example output for git-workflow, from a run with the default 3 runs per arm:
 
    ```plaintext
-   CASE              WITH  W/OUT Δ      RUNS COST    NOTES
-   pr-no-template    1.00  0.00  +1.00  6    $0.98
-   pr-repo-template  1.00  1.00  0.00   6    $0.96
-   pr-title-default  1.00  0.00  +1.00  6    $0.98
+   CASE                     WITH  W/OUT Δ      RUNS COST    NOTES
+   commit-branch-from-main  1.00  0.67  +0.33  6    $0.89
+   commit-split-rename      1.00  0.00  +1.00  6    $0.88
+   commit-subject-default   1.00  0.00  +1.00  6    $0.82
+   pr-no-template           1.00  0.00  +1.00  6    $0.95
+   pr-repo-template         1.00  1.00  0.00   6    $0.87
+   pr-title-default         1.00  0.00  +1.00  6    $1.03
    ```
 
    A `WITH` score below 1.00 means a check failed with the plugin. The command exits with code 1.
