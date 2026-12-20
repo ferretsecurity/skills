@@ -27,8 +27,8 @@ claude plugin validate <plugin>
 Lint the Markdown with the configs from the `writing-docs` plugin. The `git ls-files` list holds only the files that git tracks, without the `assets/` templates. Local folders that git ignores stay out:
 
 ```shell
-vale --config writing-docs/skills/writing-docs/lint/.vale.ini $(git ls-files README.md CONTRIBUTING.md MAINTAINERS.md '*/README.md' '*/skills/*/SKILL.md' '*/skills/*/references/*.md' ':!:*/assets/*')
-npx --yes markdownlint-cli2@0.23.2 --config writing-docs/skills/writing-docs/lint/.markdownlint-cli2.yaml $(git ls-files README.md CONTRIBUTING.md MAINTAINERS.md '*/README.md' '*/skills/*/SKILL.md' '*/skills/*/references/*.md' ':!:*/assets/*')
+vale --config writing-docs/skills/writing-docs/lint/.vale.ini $(git ls-files README.md CONTRIBUTING.md MAINTAINERS.md '*/README.md' '*/skills/*/SKILL.md' '*/skills/*/references/*.md' '*/shared/*.md' ':!:*/assets/*')
+npx --yes markdownlint-cli2@0.23.2 --config writing-docs/skills/writing-docs/lint/.markdownlint-cli2.yaml $(git ls-files README.md CONTRIBUTING.md MAINTAINERS.md '*/README.md' '*/skills/*/SKILL.md' '*/skills/*/references/*.md' '*/shared/*.md' ':!:*/assets/*')
 ```
 
 After you commit, check that each changed plugin has the same version in `plugin.json` and `marketplace.json`:
@@ -50,6 +50,8 @@ The plugin loads for this session only.
 To check that the session uses your checkout, ask Claude Code to load the skill. The base directory it shows must be in your checkout, for example `<checkout>/writing-docs/skills/writing-docs`. The local copy loads even when the same plugin is installed from the marketplace.
 
 To check that a rule change changes what the agent does, add a case for the rule and [run the evals](#run-the-evals).
+
+Before a release, also install the plugin from your branch and run each changed skill once in a normal session. The evals load the plugin from its folder and grant `Read`, so they cannot show the permission prompt that a read from the installed plugin causes.
 
 ## Run the evals
 
@@ -73,12 +75,13 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
 
    `--scaffold` runs each case's `scaffold.sh`, which builds the test repository. `--allow-tools` must list every tool in the `allowed_tools` of the cases. Without `--ablation with-without`, a run by path skips the runs without the plugin.
 
-1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example output for writing-prs, from a run with `--runs 1`:
+1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example output for git-workflow, from a run with the default 3 runs per arm:
 
    ```plaintext
-   CASE           WITH  W/OUT Δ      RUNS COST    NOTES
-   no-template    1.00  0.00  +1.00  2    $0.29
-   repo-template  1.00  0.50  +0.50  2    $0.28
+   CASE              WITH  W/OUT Δ      RUNS COST    NOTES
+   pr-no-template    1.00  0.00  +1.00  6    $0.98
+   pr-repo-template  1.00  1.00  0.00   6    $0.96
+   pr-title-default  1.00  0.00  +1.00  6    $0.98
    ```
 
    A `WITH` score below 1.00 means a check failed with the plugin. The command exits with code 1.
@@ -140,6 +143,7 @@ Users get a plugin from the `main` branch, so each merged version change is a re
 
 - [ ] `claude plugin validate .` passes.
 - [ ] Both linters report zero errors.
+- [ ] For each changed skill, you ran the installed plugin once in a normal session.
 - [ ] The plugin version is raised in `plugin.json` and `marketplace.json`, and the two match.
 - [ ] When the change affects what the plugin README says, the README is updated in the same pull request.
 

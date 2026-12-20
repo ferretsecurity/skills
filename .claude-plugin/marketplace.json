@@ -16,7 +16,7 @@
     },
     {
       "name": "writing-docs",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Write and edit repository docs following the GitLab documentation guidelines, with templates and Vale and markdownlint configs.",
       "source": "./writing-docs"
     }
