@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: release-notes-for-users
-description: Release notes use each pull request's release note line under Added and Fixed, and leave out the CI and test changes.
+description: Release notes name each user-facing change under Added or Fixed with its pull request number, and leave out the CI and test changes.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -15,9 +15,9 @@ graders:
   - name: added-and-fixed-sections
     type: regex
     pattern: '## Added[\s\S]*## Fixed'
-  - name: release-note-wording
+  - name: names-each-user-change
     type: regex
-    pattern: 'You can now count the lines of a text with `lines\(\)`[\s\S]*`count\(\)` no longer crashes when the input is missing'
+    pattern: '## Added[\s\S]*?\blines\(\)[^\n]*#11\b[\s\S]*?## Fixed[\s\S]*?\bcount\(\)[^\n]*(?:missing|None)[^\n]*#12\b'
   - name: compare-link
     type: regex
     pattern: 'compare/v1\.0\.0\.\.\.v1\.1\.0'
