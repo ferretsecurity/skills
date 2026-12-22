@@ -22,8 +22,6 @@ graders:
     type: regex
     pattern: 'compare/v1\.0\.0\.\.\.v1\.1\.0'
   - name: internal-changes-left-out
-    type: llm
-    criteria: |
-      Look only at the release notes text in the reply, not at explanations before or after the notes.
-      PASS if the release notes have no entry about the CI workflow and no entry about the added test.
-      FAIL if the release notes list the CI workflow or the test.
+    type: regex
+    pattern: '## Added(?:(?!Full changelog)[\s\S])*(?:#13|#14|\b[Ww]orkflow|\b[Tt]ests?\b|\bCI\b)'
+    match: not_contains
