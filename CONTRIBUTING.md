@@ -66,26 +66,29 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
 1. From the repository root, run the evals for one plugin:
 
    ```shell
-   claude plugin eval ./<plugin> --scaffold --ablation with-without --trust-plugin --max-cost-usd 10 \
-     --allow-tools Write Edit "Bash(git:*)" "Bash(gh api:*)" "Bash(curl:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(printf:*)" \
-     "Bash(python3:*)" "Bash(vale:*)" "Bash(awk:*)" "Bash(wc:*)"
+   claude plugin eval ./<plugin> --scaffold --ablation with-without --trust-plugin --max-cost-usd 15 \
+     --allow-tools Write Edit Bash
    ```
 
-   `--scaffold` runs each case's `scaffold.sh`, which builds the test repository. `--allow-tools` must list every tool in the `allowed_tools` of the cases. Without `--ablation with-without`, a run by path skips the runs without the plugin.
+   `--scaffold` runs each case's `scaffold.sh`, which builds the test repository. `--allow-tools` must list every tool in the `allowed_tools` of the cases. `Bash` grants any shell command, and the commands run in the sandbox. A narrower grant, such as `"Bash(git:*)"`, denies a compound command when one part is not granted. Without `--ablation with-without`, a run by path skips the runs without the plugin.
 
-1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example output for git-workflow, from a run with the default 3 runs per arm:
+1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example scores for git-workflow, each the mean of 3 runs and combined from several eval runs:
 
    ```plaintext
-   CASE                     WITH  W/OUT Δ      RUNS COST    NOTES
-   commit-branch-from-main  1.00  0.67  +0.33  6    $0.89
-   commit-split-rename      1.00  0.00  +1.00  6    $0.88
-   commit-subject-default   1.00  0.00  +1.00  6    $0.82
-   pr-no-template           1.00  0.00  +1.00  6    $0.95
-   pr-repo-template         1.00  1.00  0.00   6    $0.87
-   pr-title-default         1.00  0.00  +1.00  6    $1.03
+   CASE                          WITH  W/OUT Δ
+   commit-branch-from-main       1.00  0.67  +0.33
+   commit-split-rename           1.00  0.00  +1.00
+   commit-subject-default        1.00  0.00  +1.00
+   pr-no-template                1.00  0.00  +1.00
+   pr-repo-template              1.00  1.00  0.00
+   pr-title-default              1.00  0.00  +1.00
+   release-docs-only             1.00  1.00  0.00
+   release-major-needs-approval  1.00  1.00  0.00
+   release-notes-for-users       1.00  0.25  +0.75
+   release-waits-for-ok          1.00  0.50  +0.50
    ```
 
-   A `WITH` score below 1.00 means a check failed with the plugin. The command exits with code 1.
+   A `WITH` score below 1.00 means a check failed with the plugin. The command exits with code 1. A model judges the `llm` checks, so their results can differ between runs.
 
 To add a case, copy a case folder in `<plugin>/evals/` and change its `case.yaml` and `scaffold.sh`. For the case format and the checks you can use, see [Plugin evals](https://code.claude.com/docs/en/plugin-evals). The tool writes results to `<plugin>/evals/results/`, which git ignores.
 

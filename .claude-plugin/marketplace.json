@@ -10,8 +10,8 @@
   "plugins": [
     {
       "name": "git-workflow",
-      "version": "0.5.0",
-      "description": "Write git workflow text: commit messages and branch names, and pull request titles and descriptions from the repository or organization pull request template.",
+      "version": "0.6.0",
+      "description": "Write git workflow text: commit messages and branch names, pull request titles and descriptions from the repository or organization pull request template, and release notes with versions and tags.",
       "source": "./git-workflow"
     },
     {
