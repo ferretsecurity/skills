@@ -1,16 +1,19 @@
 # git-workflow
 
-A Claude Code plugin for git workflow text. It has three skills:
+A Claude Code plugin for git workflow text. It has four skills:
 
 | Skill | What it does |
 |---|---|
 | `commit` | Chooses a branch name, splits a change into commits, and writes each commit message. |
 | `pr` | Writes a GitHub pull request title, description, and fields from the repository's pull request template. |
+| `issue` | Searches for duplicates, fills the issue template, and files or revises a GitHub issue. Drafts vulnerability reports privately. |
 | `release` | Chooses the next version, writes release notes from merged pull requests, tags the version, and creates a GitHub release. |
 
 The `pr` skill uses the repository's template. Without one, it uses the organization default in the owner's `.github` repository.
 
 The `pr` skill has no sections of its own: it follows the template. If neither the repository nor the organization has a template, the skill uses its [bundled template](skills/pr/assets/pull_request_template.md). For ferretsecurity, the organization template is [`ferretsecurity/.github/pull_request_template.md`](https://github.com/ferretsecurity/.github/blob/main/pull_request_template.md).
+
+The `issue` skill looks for an issue template in the same order: the repository, then the organization. Without one, it uses its bundled [bug report](skills/issue/assets/bug_report.md) or [feature request](skills/issue/assets/feature_request.md) template.
 
 The rules that every skill in the plugin follows are in [`shared/rules.md`](shared/rules.md).
 
@@ -19,7 +22,7 @@ The rules that every skill in the plugin follows are in [`shared/rules.md`](shar
 Prerequisites:
 
 - The `ferretsecurity-skills` marketplace, added as described in the [repository README](../README.md#add-the-marketplace).
-- To open a pull request, read a private organization template, or make a release, the GitHub CLI (`gh`), signed in to GitHub. To check, run `gh auth status`.
+- The GitHub CLI (`gh`), signed in to GitHub, for GitHub tasks: opening a pull request, filing an issue, and making a release. Reading a private organization template needs it too. To check, run `gh auth status`.
 
 1. Install the plugin:
 
@@ -90,6 +93,33 @@ None
 I did not run it. [...]
 
 I have not opened the PR. Tell me when you want `gh pr create --base main` run.
+```
+
+### Report a bug or request a feature
+
+In Claude Code, in the project repository, ask "Write a bug report: the JSON output fails" or "Open a feature request for a dry run".
+Claude Code loads the skill when you file or revise an issue. To call it by name, type `/git-workflow:issue`, or `/issue` when no other command uses that name.
+
+The `issue` skill searches open and closed issues and pull requests, fills the issue template, and checks the facts. For a bug, it runs the steps when that is safe. It shows the title, body, and labels, and creates the issue only after you say OK.
+
+A possible vulnerability never becomes a public issue: the skill drafts a private report and names the private channel.
+
+Example of the final report, trimmed:
+
+```plaintext
+Title: `summarize.sh --output json` fails with `line_count: unbound variable` on every input
+
+## Summary
+
+`summarize.sh --output json <file>` exits with status 1 and prints no JSON, for every input file. [...]
+
+## What happened
+
+summarize.sh: line 19: line_count: unbound variable
+
+[...]
+
+I reproduced the bug and wrote the report. I haven't created the issue.
 ```
 
 ### Release a version

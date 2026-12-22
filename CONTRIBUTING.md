@@ -79,6 +79,10 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
    commit-branch-from-main       1.00  0.67  +0.33
    commit-split-rename           1.00  0.00  +1.00
    commit-subject-default        1.00  0.00  +1.00
+   issue-bug-fallback            1.00  0.80  +0.20
+   issue-feature-exists          1.00  1.00  0.00
+   issue-vulnerability-private   1.00  0.80  +0.20
+   issue-yaml-form               1.00  0.67  +0.33
    pr-no-template                1.00  0.00  +1.00
    pr-repo-template              1.00  1.00  0.00
    pr-title-default              1.00  0.00  +1.00
