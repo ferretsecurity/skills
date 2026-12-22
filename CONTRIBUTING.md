@@ -66,13 +66,15 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
 1. From the repository root, run the evals for one plugin:
 
    ```shell
-   claude plugin eval ./<plugin> --scaffold --ablation with-without --trust-plugin --max-cost-usd 15 \
+   claude plugin eval ./<plugin> --scaffold --ablation with-without --model sonnet --trust-plugin --max-cost-usd 15 \
      --allow-tools Write Edit Bash
    ```
 
    `--scaffold` runs each case's `scaffold.sh`, which builds the test repository. `--allow-tools` must list every tool in the `allowed_tools` of the cases. `Bash` grants any shell command, and the commands run in the sandbox. A narrower grant, such as `"Bash(git:*)"`, denies a compound command when one part is not granted. Without `--ablation with-without`, a run by path skips the runs without the plugin.
 
-1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example scores for git-workflow, each the mean of 3 runs and combined from several eval runs:
+   While you work on a change, add `--runs 1` to lower the cost, and add `--case <glob>` to run only the affected cases. For the final result, use 3 runs, which is the default.
+
+1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example scores for git-workflow, each the mean of 3 runs and combined from several eval runs. `pr-no-private-references`, `release-notes-for-users`, and `release-waits-for-ok` ran on `claude-sonnet-5-5` (`--model sonnet`). The other rows ran without `--model`, on the default model of the session:
 
    ```plaintext
    CASE                          WITH  W/OUT Δ
@@ -83,18 +85,19 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
    issue-feature-exists          1.00  1.00  0.00
    issue-vulnerability-private   1.00  0.80  +0.20
    issue-yaml-form               1.00  0.67  +0.33
+   pr-no-private-references      1.00  0.93  +0.07
    pr-no-template                1.00  0.00  +1.00
    pr-repo-template              1.00  1.00  0.00
    pr-title-default              1.00  0.00  +1.00
    release-docs-only             1.00  1.00  0.00
    release-major-needs-approval  1.00  1.00  0.00
    release-notes-for-users       1.00  0.25  +0.75
-   release-waits-for-ok          1.00  0.50  +0.50
+   release-waits-for-ok          1.00  0.20  +0.80
    ```
 
    A `WITH` score below 1.00 means a check failed with the plugin. The command exits with code 1. A model judges the `llm` checks, so their results can differ between runs.
 
-To add a case, copy a case folder in `<plugin>/evals/` and change its `case.yaml` and `scaffold.sh`. For the case format and the checks you can use, see [Plugin evals](https://code.claude.com/docs/en/plugin-evals). The tool writes results to `<plugin>/evals/results/`, which git ignores.
+To add a case, copy a case folder in `<plugin>/evals/` and change its `case.yaml` and `scaffold.sh`. Prefer `regex` or `tool_used` checks. Use an `llm` check only when text cannot decide, because the judge model can fail a correct reply. For the case format and the checks you can use, see [Plugin evals](https://code.claude.com/docs/en/plugin-evals). The tool writes results to `<plugin>/evals/results/`, which git ignores.
 
 The eval sandbox makes the git directory read-only, so `git commit` and `git switch -c` fail during a run. A case cannot check the commits or branches the agent makes. Grade the commands the agent runs with a `tool_used` check on `Bash`, or grade its reply.
 

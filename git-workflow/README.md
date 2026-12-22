@@ -15,7 +15,7 @@ The `pr` skill has no sections of its own: it follows the template. If neither t
 
 The `issue` skill looks for an issue template in the same order: the repository, then the organization. Without one, it uses its bundled [bug report](skills/issue/assets/bug_report.md) or [feature request](skills/issue/assets/feature_request.md) template.
 
-The rules that every skill in the plugin follows are in [`shared/rules.md`](shared/rules.md).
+The rules that every skill in the plugin follows are in [`shared/rules.md`](shared/rules.md). For example, when SSH fails for a GitHub remote, a skill uses HTTPS with your `gh` sign-in and tells you.
 
 ## Install
 
@@ -72,6 +72,8 @@ Claude Code loads the skill when you open a pull request or write its descriptio
 
 The `pr` skill fills the template from the branch's commits and the checks you ran, and shows you the title, body, and fields. It opens the pull request only when you ask.
 
+The skill checks the title, body, commit messages, and diff for secrets, personal details, local paths, and internal URLs. It tells you about content it finds in a commit. Before it opens the pull request, it checks that the remote branch matches your local commit.
+
 Example of the final report, trimmed:
 
 ```plaintext
@@ -127,7 +129,7 @@ I reproduced the bug and wrote the report. I haven't created the issue.
 In Claude Code, on an up-to-date default branch, ask "Release the next version".
 Claude Code loads the skill when you release a version or write release notes. To call it by name, type `/git-workflow:release`, or `/release` when no other command uses that name.
 
-The `release` skill checks CI, finds the pull requests merged since the last tag, and proposes a version. It shows the notes, the tag, and the commands, and waits for your OK. It creates a draft release, and publishes it only when you say so. It asks separately before a major version.
+The `release` skill checks CI, finds the pull requests merged since the last tag, and proposes a version. It shows the notes, the tag, and the commands, and waits for your OK. In the same message, it asks whether any change fixes a vulnerability, unless your request says so. It creates a draft release, and publishes it only when you say so. It asks separately before a major version.
 
 Without a written rule, the notes follow the [bundled template](skills/release/assets/release_notes_template.md).
 
@@ -151,6 +153,9 @@ Version: v0.4.0 (from v0.3.0)
 git tag -a --cleanup=whitespace -F [...]/tag-message.txt v0.4.0 c92751e[...]
 git push origin refs/tags/v0.4.0
 gh release create v0.4.0 --draft --verify-tag --title v0.4.0 --notes-file [...]/notes.md
+
+[...]
+Does either change fix a vulnerability? If yes, I'll move it under Security.
 ```
 
 ## Allow reads of the plugin folder
