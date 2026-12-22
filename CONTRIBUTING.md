@@ -125,27 +125,50 @@ With an unchanged version, `claude plugin update` reports that the plugin is alr
 ## Release a plugin
 
 Users get a plugin from the `main` branch, so each merged version change is a release. After the merge, the person who merged releases each changed plugin.
+The pull request already raises the version, as described in [Change a plugin](#change-a-plugin).
+
+Release with the `release` skill from the `git-workflow` plugin: ask Claude Code to "release `<plugin>`". The tag is named `<plugin>--v<version>`, for example `writing-docs--v0.4.1`. The notes follow the [release notes template](git-workflow/skills/release/assets/release_notes_template.md).
+
+Without the skill, run these steps:
 
 1. Switch to `main` and pull the merge.
-1. Tag the plugin and push the tag:
+1. Find the previous tag of the plugin, which is the first line of the output:
 
    ```shell
-   claude plugin tag <plugin> --push
+   git -c versionsort.suffix=- tag --merged HEAD --list '<plugin>--v[0-9]*' --sort=-v:refname
    ```
 
-   The tag is named `<plugin>--v<version>`, for example `writing-docs--v0.4.1`.
-
-1. Create a GitHub release with notes from the merged pull request titles:
+1. List the merges that changed the plugin since that tag:
 
    ```shell
-   gh release create <plugin>--v<version> --generate-notes --notes-start-tag <plugin>--v<previous-version>
+   git log --first-parent --format='%h %s' <plugin>--v<previous-version>..HEAD -- <plugin>
    ```
 
-   The notes list the merged pull requests for every plugin, not only this one.
+   For the first release of a plugin, use `HEAD` in place of the range.
 
-   For the first release of a plugin, write the notes yourself and pass them with `--notes-file <file>` instead of `--generate-notes`. Without a start tag, GitHub starts the notes from the latest release of any plugin. When that release is on the same commit, the notes are empty.
+1. Write the notes to a file outside the repository. Use the template and the "Release note" line of each merged pull request. For a first release, remove the "Full changelog" line.
+1. Write the tag message to a second file: `Release <plugin>--v<version>`, a blank line, then the bullets from the notes.
+1. Check that the two version fields agree, then create the tag and push it:
 
-1. Update the installed plugin as described in the plugin README, then run each changed skill once in a normal Claude Code session. The evals load the plugin from its folder and grant `Read`, so they cannot show the permission prompt for reads from the installed plugin. If the run fails, fix it in a new patch version.
+   ```shell
+   claude plugin tag --dry-run <plugin>
+   git tag -a --cleanup=whitespace -F <message-file> <plugin>--v<version>
+   git push origin refs/tags/<plugin>--v<version>
+   ```
+
+1. Create a draft release:
+
+   ```shell
+   gh release create <plugin>--v<version> --draft --verify-tag --title <plugin>--v<version> --notes-file <notes-file>
+   ```
+
+1. Read the draft on GitHub, then publish it:
+
+   ```shell
+   gh release edit <plugin>--v<version> --draft=false
+   ```
+
+After the release, update the installed plugin as described in the plugin README. Then run each changed skill once in a normal Claude Code session. The evals load the plugin from its folder and grant `Read`, so they cannot show the permission prompt for reads from the installed plugin. If the run fails, fix it in a new patch version.
 
 ## Pull request checklist
 
