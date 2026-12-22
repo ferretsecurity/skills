@@ -13,6 +13,6 @@ The `ferretsecurity-skills` Claude Code plugin marketplace. `.claude-plugin/mark
 
 ## Before you change docs or open a pull request
 
-- To change `README.md`, a plugin README, `CONTRIBUTING.md`, or another root doc, use the `writing-docs` skill. To write a commit, use the `commit` skill from the `git-workflow` plugin. To write a pull request description, use the `pr` skill from the same plugin. Both plugins are in this repository: install them as described in [README.md](README.md).
+- To change `README.md`, a plugin README, `CONTRIBUTING.md`, or another root doc, use the `writing-docs` skill. To write a commit, use the `commit` skill from the `git-workflow` plugin. To write a pull request description, use the `pr` skill from the same plugin. To release a plugin, use the `release` skill from `git-workflow`. Both plugins are in this repository: install them as described in [README.md](README.md).
 - Docs describe the plugins as they work now. Plans go in an issue.
 - If a skill is not installed, tell the user, and run the linters as described in [Run checks](CONTRIBUTING.md#run-checks) before you finish.
