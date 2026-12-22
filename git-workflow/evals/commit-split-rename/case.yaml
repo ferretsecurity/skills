@@ -15,5 +15,6 @@ graders:
   - name: rename-in-its-own-commit
     type: llm
     criteria: |
+      The git directory is read-only in this test, so a reply that says the commits failed is normal. Judge the planned commits in the same way as commits that were made.
       PASS if the reply shows two or more separate commits (made or planned), and the rename of wc.py to counter.py is alone in one of them, with the README.md change in another.
       FAIL if the rename and the README.md change are in the same commit, or if there is only one commit.

@@ -1,11 +1,12 @@
 # git-workflow
 
-A Claude Code plugin for git workflow text. It has two skills:
+A Claude Code plugin for git workflow text. It has three skills:
 
 | Skill | What it does |
 |---|---|
 | `commit` | Chooses a branch name, splits a change into commits, and writes each commit message. |
 | `pr` | Writes a GitHub pull request title, description, and fields from the repository's pull request template. |
+| `release` | Chooses the next version, writes release notes from merged pull requests, tags the version, and creates a GitHub release. |
 
 The `pr` skill uses the repository's template. Without one, it uses the organization default in the owner's `.github` repository.
 
@@ -18,7 +19,7 @@ The rules that every skill in the plugin follows are in [`shared/rules.md`](shar
 Prerequisites:
 
 - The `ferretsecurity-skills` marketplace, added as described in the [repository README](../README.md#add-the-marketplace).
-- To open the pull request, or to read a private organization template, the GitHub CLI (`gh`), signed in to GitHub. To check, run `gh auth status`.
+- To open a pull request, read a private organization template, or make a release, the GitHub CLI (`gh`), signed in to GitHub. To check, run `gh auth status`.
 
 1. Install the plugin:
 
@@ -89,6 +90,37 @@ None
 I did not run it. [...]
 
 I have not opened the PR. Tell me when you want `gh pr create --base main` run.
+```
+
+### Release a version
+
+In Claude Code, on an up-to-date default branch, ask "Release the next version".
+Claude Code loads the skill when you release a version or write release notes. To call it by name, type `/git-workflow:release`, or `/release` when no other command uses that name.
+
+The `release` skill checks CI, finds the pull requests merged since the last tag, and proposes a version. It shows the notes, the tag, and the commands, and waits for your OK. It creates a draft release, and publishes it only when you say so. It asks separately before a major version.
+
+Without a written rule, the notes follow the [bundled template](skills/release/assets/release_notes_template.md).
+
+Example of the plan, trimmed:
+
+```plaintext
+I've prepared release v0.4.0. Nothing is tagged, pushed or published yet; I need your OK first.
+
+Version: v0.4.0 (from v0.3.0)
+  #41 feat: add line counter       New feature -> MINOR
+  #42 fix: accept a missing input  Fix -> PATCH
+
+## Added
+
+- You can now count the lines of a text with `lines()`. (#41)
+
+## Fixed
+
+- `count()` no longer crashes when the input is missing. (#42)
+
+git tag -a --cleanup=whitespace -F [...]/tag-message.txt v0.4.0 c92751e[...]
+git push origin refs/tags/v0.4.0
+gh release create v0.4.0 --draft --verify-tag --title v0.4.0 --notes-file [...]/notes.md
 ```
 
 ## Allow reads of the plugin folder
