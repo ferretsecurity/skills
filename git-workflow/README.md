@@ -1,8 +1,15 @@
 # git-workflow
 
-A Claude Code plugin for git workflow text. It has one skill, `pr`. The skill writes a GitHub pull request title, description, and fields from the repository's pull request template. Without one, it uses the organization default in the owner's `.github` repository.
+A Claude Code plugin for git workflow text. It has two skills:
 
-The skill has no sections of its own: it follows the template. If neither the repository nor the organization has a template, the skill uses its [bundled template](skills/pr/assets/pull_request_template.md). For ferretsecurity, the organization template is [`ferretsecurity/.github/pull_request_template.md`](https://github.com/ferretsecurity/.github/blob/main/pull_request_template.md).
+| Skill | What it does |
+|---|---|
+| `commit` | Chooses a branch name, splits a change into commits, and writes each commit message. |
+| `pr` | Writes a GitHub pull request title, description, and fields from the repository's pull request template. |
+
+The `pr` skill uses the repository's template. Without one, it uses the organization default in the owner's `.github` repository.
+
+The `pr` skill has no sections of its own: it follows the template. If neither the repository nor the organization has a template, the skill uses its [bundled template](skills/pr/assets/pull_request_template.md). For ferretsecurity, the organization template is [`ferretsecurity/.github/pull_request_template.md`](https://github.com/ferretsecurity/.github/blob/main/pull_request_template.md).
 
 The rules that every skill in the plugin follows are in [`shared/rules.md`](shared/rules.md).
 
@@ -28,10 +35,38 @@ Prerequisites:
 
 ## Quick start
 
+### Commit a change
+
+In Claude Code, with uncommitted changes, ask "Commit this change".
+Claude Code loads the skill when you commit or write a commit message. To call it by name, type `/git-workflow:commit`, or `/commit` when no other command uses that name.
+
+The skill reads the repository's commit rules, proposes a branch when you are on the default branch, and splits the change into commits. It shows the branch, the files in each commit, and each full message. It commits after you say OK, or right away when you say "commit it, don't ask". It never pushes unless you ask.
+
+Without a written rule, messages follow the [bundled format](skills/commit/references/commit-format.md), which is Conventional Commits. Branches are named `<type>/<short-topic>`.
+
+Example of the final report, trimmed:
+
+```plaintext
+Branch: refactor/rename-module (created from main)
+
+Commit 1: refactor: rename wc.py to counter.py
+  wc.py -> counter.py
+
+Commit 2: docs: show how to import the counter module
+  README.md
+
+a1b2c3d refactor: rename wc.py to counter.py
+e4f5a6b docs: show how to import the counter module
+
+I have not pushed. Tell me when you want `git push -u origin refactor/rename-module` run.
+```
+
+### Write a pull request description
+
 In Claude Code, on the branch you want to merge, ask "Write a pull request description for this branch".
 Claude Code loads the skill when you open a pull request or write its description. To call it by name, type `/git-workflow:pr`, or `/pr` when no other command uses that name.
 
-The skill fills the template from the branch's commits and the checks you ran, and shows you the title, body, and fields. It opens the pull request only when you ask.
+The `pr` skill fills the template from the branch's commits and the checks you ran, and shows you the title, body, and fields. It opens the pull request only when you ask.
 
 Example of the final report, trimmed:
 
@@ -58,7 +93,7 @@ I have not opened the PR. Tell me when you want `gh pr create --base main` run.
 
 ## Allow reads of the plugin folder
 
-The skill reads its template and `shared/rules.md` from the plugin folder. Claude Code asks for permission once per read. To allow reads of the plugin folder, add this rule to the `permissions.allow` list in `~/.claude/settings.json`:
+The skills read their templates, formats, and `shared/rules.md` from the plugin folder. Claude Code asks for permission once per read. To allow reads of the plugin folder, add this rule to the `permissions.allow` list in `~/.claude/settings.json`:
 
 ```json
 {
