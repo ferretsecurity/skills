@@ -42,7 +42,7 @@ Done when: you have the template text and know which file it came from.
 ### 2. Collect the facts
 
 1. Find the base branch the pull request merges into. If it is unclear, ask.
-1. Run `git fetch origin <base>`, so the comparison uses the base branch as it is on the remote.
+1. Run `git fetch origin <base>`, so the comparison uses the base branch as it is on the remote. If SSH fails, follow rule 11.
 1. List the commits and files: `git log --oneline origin/<base>..HEAD` and `git diff --stat origin/<base>..HEAD`.
 1. Find the issue it fixes or updates, if any. Write `Fixes #<n>` when the pull request merges into the default branch, else `Refs #<n>`. Write "None" when there is no issue.
 1. List each check you ran in this session and what you saw. If you ran none, ask the user whether to run the tests, and name the command from `CONTRIBUTING.md`.
@@ -94,22 +94,42 @@ Show each proposed field in the draft.
 
 Done when: each field is in the draft, or you wrote that the repository does not use it.
 
-### 6. Check every claim
+### 6. Check claims and private content
 
 Follow rule 3 for the title and the body.
 
-Done when: you checked each claim in this session.
+Then apply rule 7 to the title, the body, and the commits of the branch. Look for secrets, personal details, local paths, and internal URLs. Run this command, even when you already read the diff. It shows each commit message in full, and its diff:
+
+```shell
+git log -p origin/<base>..HEAD
+```
+
+When a commit message or a diff has such content, tell the user before the pull request opens. Do not rewrite history without asking (rule 8).
+
+Done when: you checked each claim in this session, and the user knows about each problem in the commits.
 
 ### 7. Hand over
 
-Follow rule 2. Show the user the title, the body, and the fields.
+Follow rule 2. Show the user the title, the body, the fields, and each problem from step 6.
 Open the pull request only when the user asks.
-Write the body to a file outside the repository, for example in a temporary directory, so it is not committed:
+Write the body to a file outside the repository, for example in a temporary directory, so it is not committed.
+
+Before `gh pr create`, check that the remote branch has your commits:
 
 ```shell
-gh pr create --base <base> --title "<title>" --body-file <file> --reviewer <login> --label <name> --draft
+git ls-remote origin refs/heads/<branch>
+git rev-parse HEAD
 ```
 
+The two hashes must be equal. When `ls-remote` prints no hash or another hash, ask the user before you push. Never force-push without asking (rule 8). If SSH fails, follow rule 11.
+
+Then open the pull request:
+
+```shell
+gh pr create --base <base> --head <branch> --title "<title>" --body-file <file> --reviewer <login> --label <name> --draft
+```
+
+When the branch is on a fork, check the fork remote and pass `--head <owner>:<branch>`.
 Pass only the flags for the fields you proposed. To revise an open pull request, show the user the new title and body, and update it only when the user asks:
 
 ```shell

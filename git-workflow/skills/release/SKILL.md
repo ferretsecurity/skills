@@ -25,7 +25,7 @@ If a workflow creates the release from a pushed tag, do not run `gh release crea
 
 Then check the state:
 
-1. Find the default branch with `git symbolic-ref --short refs/remotes/origin/HEAD`, then run `git fetch --tags origin`.
+1. Find the default branch with `git symbolic-ref --short refs/remotes/origin/HEAD`, then run `git fetch --tags origin`. If SSH fails for this or a later git command, follow rule 11.
 1. Check that you are on the default branch, `git status --porcelain` is empty, and `git rev-parse HEAD` equals `git rev-parse origin/<default>`.
 1. Check CI on that commit. Read both lists, because CI services report to either one:
 
@@ -90,7 +90,7 @@ A MAJOR bump, or the move from 0.x to 1.0.0, needs a separate approval. List the
 Name the tag by the written rule. The default is `v1.2.3`, `<component>-v1.2.3` for several components, or `<plugin>--v1.2.3` for Claude Code plugins.
 When existing tags use another form, ask which to follow.
 
-Then check that the tag is free (rule 4). All three must find nothing: `git rev-parse -q --verify refs/tags/<tag>`, `git ls-remote --tags origin <tag>`, and `gh release view <tag>`.
+Then check that the tag is free (rule 4). All three must find nothing: `git rev-parse -q --verify refs/tags/<tag>`, `git ls-remote --tags origin <tag>` (SSH fails: rule 11), and `gh release view <tag>`.
 
 Done when: the user can see why this version and tag are right.
 
@@ -112,7 +112,8 @@ Sort each change by its effect. The usual signals:
 | Another change in existing behavior | Changed |
 | Unclear | Ask the user |
 
-Ask the user once per release whether any change fixes a vulnerability. Never decide that alone. If yes, put it under Security. If the fix is under embargo, leave it out until the user says it can go in (rule 10).
+Only the user can say whether a change fixes a vulnerability: never decide that alone. Unless the request already says, ask once per release, in step 5. When you stop after the notes, ask with the notes.
+If yes, put the change under Security. If the fix is under embargo, leave it out until the user says it can go in (rule 10).
 
 Line rules:
 
@@ -133,9 +134,11 @@ Done when: each line matches the diff, and no hint is left.
 
 Follow rule 2. Show the user the version and its reasons, the tag name, the commit, the tag message, and the notes. Add the exact commands for steps 6 and 7.
 
+Unless the user already answered, ask in the same message whether any change fixes a vulnerability (step 4). If the answer is yes, change the notes and the tag message. Show them again, and get the user's OK before you tag.
+
 Say that pushing the tag is the point of no return. Some package systems, such as Go modules, serve a version as soon as its tag exists.
 
-Done when: the user approved the plan. Until then, create no tag, push nothing, and create no release.
+Done when: the user approved the plan and you know the answer about vulnerabilities. Until then, create no tag, push nothing, and create no release.
 
 ### 6. Tag and draft
 
@@ -149,7 +152,7 @@ Done when: the user approved the plan. Until then, create no tag, push nothing, 
 
    Keep `--cleanup=whitespace`: by default git deletes lines that start with `#`, such as a wrapped `#123`.
    When `git config user.signingkey` or `git config tag.gpgSign` is set, use `-s` instead of `-a`.
-1. Push this one tag by name, never with `--tags`: `git push origin refs/tags/<tag>`.
+1. Push this one tag by name, never with `--tags`: `git push origin refs/tags/<tag>`. If SSH fails, follow rule 11.
 1. Create a draft release. Add `--prerelease` for a prerelease version:
 
    ```shell
