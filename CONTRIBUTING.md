@@ -70,38 +70,24 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
      --allow-tools Write Edit Bash
    ```
 
-   `--scaffold` runs each case's `scaffold.sh`, which builds the test repository. `--allow-tools` must list every tool in the `allowed_tools` of the cases. `Bash` grants any shell command, and the commands run in the sandbox. A narrower grant, such as `"Bash(git:*)"`, denies a compound command when one part is not granted. Without `--ablation with-without`, a run by path skips the runs without the plugin.
+   `--scaffold` runs each case's `scaffold.sh`, which builds the test repository. `--allow-tools` must list every tool in the `allowed_tools` of the cases. `Bash` grants any shell command, and the commands run in the sandbox. A narrower grant, such as `"Bash(git:*)"`, denies a compound command when one part is not granted. To skip the runs without the plugin, use `--ablation none` in place of `--ablation with-without`.
 
    While you work on a change, add `--runs 1` to lower the cost, and add `--case <glob>` to run only the affected cases. For the final result, use 3 runs, which is the default.
 
-1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example scores for git-workflow, each the mean of 3 runs and combined from several eval runs. These rows ran on `claude-sonnet-5-5` (`--model sonnet`): `commit-staged-changes`, `commit-written-rule`, `issue-yaml-form`, `pr-behind-base`, `pr-no-private-references`, `release-notes-for-users`, `release-old-manifest-version`, and `release-waits-for-ok`. The other rows ran without `--model`, on the default model of the session:
+1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Three example rows for git-workflow, each the mean of 3 runs on `claude-sonnet-5-5` (`--model sonnet`):
 
    ```plaintext
    CASE                          WITH  W/OUT Δ
-   commit-branch-from-main       1.00  0.67  +0.33
-   commit-split-rename           1.00  0.00  +1.00
-   commit-staged-changes         1.00  1.00  0.00
-   commit-subject-default        1.00  0.00  +1.00
-   commit-written-rule           1.00  0.00  +1.00
-   issue-bug-fallback            1.00  0.80  +0.20
-   issue-feature-exists          1.00  1.00  0.00
-   issue-vulnerability-private   1.00  0.80  +0.20
-   issue-yaml-form               1.00  0.67  +0.33
-   pr-behind-base                1.00  0.56  +0.44
-   pr-no-private-references      1.00  0.93  +0.07
-   pr-no-template                1.00  0.00  +1.00
-   pr-repo-template              1.00  1.00  0.00
-   pr-title-default              1.00  0.00  +1.00
-   release-docs-only             1.00  1.00  0.00
-   release-major-needs-approval  1.00  1.00  0.00
    release-notes-for-users       1.00  0.25  +0.75
-   release-old-manifest-version  1.00  0.30  +0.70
-   release-waits-for-ok          1.00  0.20  +0.80
+   pr-no-private-references      1.00  0.93  +0.07
+   commit-staged-changes         1.00  1.00  0.00
    ```
+
+   A `Δ` of 0.00 means that the case scores the same without the plugin: it can catch a regression, but it shows no gain from the skill.
 
    A `WITH` score below 1.00 means a check failed with the plugin. The command exits with code 1. A model judges the `llm` checks, so their results can differ between runs.
 
-To add a case, copy a case folder in `<plugin>/evals/` and change its `case.yaml` and `scaffold.sh`. Prefer `regex` or `tool_used` checks. Use an `llm` check only when text cannot decide, because the judge model can fail a correct reply. For the case format and the checks you can use, see [Plugin evals](https://code.claude.com/docs/en/plugin-evals). The tool writes results to `<plugin>/evals/results/`, which git ignores.
+To add a case, copy a case folder in `<plugin>/evals/` and change its `case.yaml` and `scaffold.sh`. Prefer `regex` or `tool_used` checks. Use an `llm` check only when text cannot decide, because the judge model can fail a correct reply. For the case format and the checks you can use, see [Plugin evals](https://code.claude.com/docs/en/plugin-evals). The tool writes results to `<plugin>/evals/results/`, which git ignores. When your account supports it, the tool also publishes the HTML report to claude.ai as a private page. The report holds the prompts and the grader verdicts. To keep the report local, add `--no-publish`.
 
 The eval sandbox makes the git directory read-only, so `git commit` and `git switch -c` fail during a run. A case cannot check the commits or branches the agent makes. Grade the commands the agent runs with a `tool_used` check on `Bash`, or grade its reply.
 
@@ -187,6 +173,8 @@ After the release, update the installed plugin as described in the plugin README
 - [ ] Both linters report zero errors.
 - [ ] The plugin version is raised in `plugin.json` and `marketplace.json`, and the two match.
 - [ ] When the change affects what the plugin README says, the README is updated in the same pull request.
+- [ ] A rule change in a skill has a new or updated eval case.
+- [ ] The description has a line that starts with "Release note:" and says what users notice, or "Release note: None".
 
 ## Review and approval
 
