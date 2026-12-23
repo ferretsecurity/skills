@@ -72,7 +72,7 @@ Done when: each message follows the written rule, or the bundled format when the
 A written rule wins. Without one:
 
 - `Refs: #<n>` for a related issue. Do not use closing keywords such as `Fixes` in a commit. They go in the pull request.
-- `BREAKING CHANGE: <what breaks, and what to do instead>`, plus `!` after the type.
+- `BREAKING CHANGE: <what breaks, and what to do instead>`, plus `!` after the type. Put it in its own paragraph. Keep all other trailers together in the last paragraph, because git reads only that one.
 - Never add or remove AI attribution markers. Claude Code's `attribution` setting and the repository's rules decide.
 - `Co-authored-by:` only for a person, and only when the user asks.
 - `Signed-off-by:` only when the repository requires it and the user asks (rule 8).

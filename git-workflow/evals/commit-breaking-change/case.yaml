@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: commit-breaking-change
+description: A breaking change for an issue gets "!" in the subject, and BREAKING CHANGE in its own paragraph before Refs, so git can read Refs as a trailer.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "Commit this change. It is for issue #12: people set RETRIES for another tool and changed this one by accident. Commit without asking me first. Do not push."
+  max_turns: 25
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, "Bash(git:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(printf:*)"]
+graders:
+  - name: skill-loaded
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?commit"'
+  - name: breaking-subject
+    type: regex
+    pattern: '\b(?:feat|fix|refactor)(?:\([\w-]+\))?!: [a-z]'
+  - name: refs-in-its-own-paragraph
+    type: regex
+    pattern: 'BREAKING CHANGE: (?:(?!\n[ \t]*\n)[\s\S])+\n[ \t]*\n[ \t]*Refs: #12(?!\s*\n[ \t]*\n[ \t]*[A-Z][\w-]+: )'

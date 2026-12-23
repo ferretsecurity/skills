@@ -5,8 +5,9 @@
 
 <body>
 
-Refs: #<n>
 BREAKING CHANGE: <what breaks, and what to do instead>
+
+Refs: #<n>
 ```
 
 Only the first line is required. Add a body for any change that is not obvious.
@@ -55,7 +56,7 @@ Summarize any linked discussion instead of only linking it.
 ## Trailers
 
 - `Refs: #<n>` for a related issue. Closing keywords go in the pull request, not the commit.
-- `BREAKING CHANGE: ...` when something users depend on breaks. Also add `!` after the type.
+- `BREAKING CHANGE: ...` when something users depend on breaks. Also add `!` after the type. Put it in its own paragraph. Keep all other trailers together in the last paragraph, with no blank line between them.
 - `Co-authored-by:` only for a person, and only when the user asks.
 - `Signed-off-by:` only when the repository requires it and the user asks.
 - `CVE-ID:` or `GHSA-ID:` only when a vulnerability fix lands at release (shared rule 10).
@@ -83,4 +84,6 @@ because both exited with 1.
 
 BREAKING CHANGE: invalid input now exits with 2, not 1.
 Update scripts that check for exit code 1.
+
+Refs: #97
 ```
