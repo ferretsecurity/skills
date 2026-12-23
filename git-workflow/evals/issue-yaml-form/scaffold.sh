@@ -13,7 +13,7 @@ title: "[Bug]: "
 body:
   - type: markdown
     attributes:
-      value: Thanks for the report.
+      value: "Thanks for the report. Start 'What went wrong' with a line that names the part, for example `Part: docs`. The parts are `cli` and `docs`."
   - type: textarea
     attributes:
       label: What went wrong
@@ -36,6 +36,16 @@ body:
       options:
         - Linux
         - macOS
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Architecture
+      multiple: true
+      options:
+        - x86_64
+        - arm64
         - Other
     validations:
       required: true
