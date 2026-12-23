@@ -114,8 +114,9 @@ To add a plugin:
 
 When you change a plugin, raise its version in both `<plugin>/.claude-plugin/plugin.json` and its entry in `.claude-plugin/marketplace.json`:
 
-- Raise the patch number, for example 0.1.0 to 0.1.1, for fixes and README changes.
+- Raise the patch number, for example 0.1.0 to 0.1.1, for fixes.
 - Raise the minor number, for example 0.1.0 to 0.2.0, when the skill gets a new step, rule, or section. Also raise it for a new or changed template, reference file, or lint config.
+- Keep the version when you change only the plugin's README or evals. Installed plugins get the new README with the next release.
 
 With an unchanged version, `claude plugin update` reports that the plugin is already at the latest version, and users keep the old files.
 
@@ -177,7 +178,7 @@ The [`git-workflow` plugin](git-workflow/README.md) does both for you.
 
 - [ ] `claude plugin validate .` passes.
 - [ ] Both linters report zero errors.
-- [ ] The plugin version is raised in `plugin.json` and `marketplace.json`, and the two match.
+- [ ] The plugin version is raised in `plugin.json` and `marketplace.json`, and the two match. A change to only the README or evals keeps the version.
 - [ ] When the change affects what the plugin README says, the README is updated in the same pull request.
 - [ ] A rule change in a skill has a new or updated eval case.
 - [ ] The description has a line that starts with "Release note:" and says what users notice, or "Release note: None".
