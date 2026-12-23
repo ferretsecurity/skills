@@ -41,7 +41,7 @@ body:
       required: true
   - type: textarea
     attributes:
-      label: Workaround
+      label: Screenshots
     validations:
       required: false
 YML
