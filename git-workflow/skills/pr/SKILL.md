@@ -23,7 +23,7 @@ Done when: you know `<remote>`, `<push-remote>`, `<owner>/<repo>`, `<base>`, and
 
 ### 2. Find the template
 
-On another host, such as GitLab, ask the user where the template is, and skip the `gh` commands.
+On GitLab, look in `.gitlab/merge_request_templates/`. On another host, ask the user where the template is. On both, skip the `gh` commands.
 Look in the repository first. GitHub reads the first of these, with any letter case:
 
 1. `.github/pull_request_template.md`
@@ -64,7 +64,7 @@ Done when: you can name the reason for every file in the diff.
 - Under each heading, follow its hint, then replace the hint with your text.
 - When a section does not apply, write one line that says why.
 - Tick a box only when you checked it in this session. Leave the others empty, and list them for the user. Never tick a legal statement, such as a CLA.
-- If the template has a "Release note" section, write one line for users who upgrade, or "None". Never delete that section: "None" tells the release skill that the change has no user effect.
+- If the template has a "Release note" section, write one line for users who upgrade, or "None". For a breaking change, also say what they must do. Never delete that section: "None" tells the release skill that the change has no user effect.
 - Delete any other section only when its hint says it is optional.
 - Scale the text to the change: one sentence for a one-line fix, tables for many files or commits.
 - Under the section about checks, list the commands you ran and what you saw. Leave out what CI runs. When the pull request adds a test for a bug, say that the test fails without the fix.
@@ -81,7 +81,7 @@ Follow rule 1:
 1. The types are `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `chore`, `revert`, and `style`.
 1. Read `git log --no-merges --format=%s -20 <remote>/<base>`. When it shows a clear different pattern, tell the user once, ask which to follow, and suggest writing the choice into `CONTRIBUTING.md`.
 
-Keep the title to 72 characters or fewer. With squash merge, it becomes the commit subject on the base branch, and longer subjects are cut off in git tools.
+Keep the title to 72 characters or fewer. With squash merge, it usually becomes the commit subject on the base branch, with `(#<n>)` added. Git tools cut off longer subjects.
 
 Done when: the title follows the written rule or the default, and has 72 characters or fewer.
 
@@ -146,6 +146,14 @@ To update one:
 
 ```shell
 gh pr edit <number> -R <owner>/<repo> --title "<title>" --body-file <file> --add-reviewer <login> --add-label <name>
+```
+
+Some `gh` versions, such as 2.45, stop with a `projectCards` error and change nothing. Then use the API:
+
+```shell
+gh api -X PATCH repos/<owner>/<repo>/pulls/<number> -f title="<title>" -F body=@<file>
+gh api repos/<owner>/<repo>/pulls/<number>/requested_reviewers -f "reviewers[]=<login>"
+gh api repos/<owner>/<repo>/issues/<number>/labels -f "labels[]=<name>"
 ```
 
 Done when: the user has the title, body, and fields, or the pull request is open or updated at their request.
