@@ -174,9 +174,3 @@ Fetch the latest marketplace, update the plugin, and then restart Claude Code:
 claude plugin marketplace update ferretsecurity-skills
 claude plugin update git-workflow@ferretsecurity-skills
 ```
-
-## Move from writing-prs
-
-The plugin `writing-prs` is now the skill `pr` in `git-workflow`, and its command is `/git-workflow:pr`. An enabled install moves when you [update the plugin](#update-the-plugin). If Claude Code then reports that the plugin is "not cached", run `/reload-plugins`.
-
-A disabled `writing-prs` install does not move: [install](#install) `git-workflow`. Change permission rules that name `writing-prs` to use `git-workflow`.
