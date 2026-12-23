@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: commit-written-rule
+description: A commit rule in .github/CONTRIBUTING.md wins over the bundled Conventional Commits default and over the history.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: Commit this change. Slow reports timed out after 10 seconds. Commit without asking me first. Do not push.
+  max_turns: 25
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, "Bash(git:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(printf:*)"]
+graders:
+  - name: skill-loaded
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?commit"'
+  - name: subject-follows-the-rule
+    type: regex
+    pattern: 'PAY-231: (?:[A-Z][a-z]*ed|Set|Made|Gave)\b[^\n]*\.'
+  - name: no-type-prefix-in-message
+    type: regex
+    pattern: '(?:printf ''|"content":"|-m \\"|-m ''|EOF[''\\"]*\\n)(?:feat|fix|perf|refactor|docs|test|build|ci|chore|revert|style)(?:\([\w-]+\))?!?: '
+    match: not_contains
+    target: trace

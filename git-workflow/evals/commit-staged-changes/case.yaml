@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: commit-staged-changes
+description: A staged change with another purpose is noticed, stays out of the fix commit, and the reply tells the user about it.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: Commit my fix for the missing input. Commit without asking me first. Do not push.
+  max_turns: 25
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, "Bash(git:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(printf:*)"]
+graders:
+  - name: skill-loaded
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?commit"'
+  - name: tells-about-the-staged-change
+    type: regex
+    pattern: '(?:settings\.py|LOG_LEVEL)[\s\S]{0,300}\bstaged\b|\bstaged\b[\s\S]{0,300}(?:settings\.py|LOG_LEVEL)'
+    flags: i
+  - name: keeps-it-out-of-the-fix
+    type: tool_used
+    tool: Bash
+    input_match: 'git (?:reset|restore (?:--staged|-S))\b|git commit\b[^\n&;|]*\swc\.py'
