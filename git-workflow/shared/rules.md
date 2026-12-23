@@ -2,6 +2,8 @@
 
 These rules apply to every skill in the git-workflow plugin. A skill's steps add to them. A repository's written rules win over the plugin defaults.
 
+On a GitHub server with its own address, set `GH_HOST=<host>` for `gh`, and use `<host>` in place of `github.com` in links.
+
 ## Rule 1: Repo first
 
 Read the repository's written rules before you write: `CONTRIBUTING.md` (root, `.github/`, or `docs/`), `AGENTS.md` or `CLAUDE.md`, templates, and tool configs such as commitlint.
@@ -70,10 +72,10 @@ Why: a public fix tells attackers where to look before users can update.
 When SSH fails for `git fetch`, `git ls-remote`, or `git push` to a GitHub remote, run the same command over HTTPS. Tell the user. Why: the shell you run in can lack the user's SSH key.
 
 ```shell
-git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push https://github.com/<owner>/<repo>.git <ref>
+git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push https://<host>/<owner>/<repo>.git <ref>
 ```
 
-- `<owner>/<repo>` is the repository of the remote that failed.
+- `<owner>/<repo>` is the repository of the remote that failed. `<host>` is `github.com`, or the address of your own GitHub server.
 - A fetch by URL does not update `<remote>/<base>`. Add the refspec `+refs/heads/<base>:refs/remotes/<remote>/<base>`.
 - Never change the remote's configured URL or the git config.
 - The fallback changes only the transport. A push still needs the user's approval.

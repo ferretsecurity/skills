@@ -90,16 +90,17 @@ Take the first that exists:
 When `gh` fails with an error other than `Not Found`, say that the template could not be read, and ask before you use a bundled one.
 When several templates fit, ask. For a task or another kind with no template, keep the structure the user gives. The skill has no bundled task template.
 
-Read `config.yml` in the template folder. Its `contact_links` say where questions and security reports go. Send a question there instead of filing it.
+Read `config.yml` in the template folder. Its `contact_links` say where questions and security reports go. Send a question there instead of filing it. When it sets `blank_issues_enabled: false` and no template fits, tell the user, and ask before you draft.
 
 Read the chosen template:
 
 - **Markdown:** the front matter can set `title`, `labels`, `type`, and `assignees`. Carry them into the draft, because `--body-file` does not.
-- **YAML form:** carry over the same top-level keys. Write each field as `### <label>`, a blank line, then the answer, in the form's order. Leave out `markdown` blocks.
+- **YAML form:** carry over the same top-level keys, and `projects`. Write each field as `### <label>`, a blank line, then the answer, in the form's order. Follow the rules in `markdown` blocks, but leave the blocks out.
   - Fill every field with `validations: required: true`. Ask when you lack the facts.
-  - When you have nothing to report in an optional text field, write `_No response_`, not "None". Write `None` for an empty dropdown. Use only the listed options.
+  - When you have nothing to report in an optional text field, write `_No response_`, not "None". Write `None` for an empty dropdown. Use only the listed options, and write several as `Linux, macOS`.
+  - Keep the text that `value:` puts in a field, and complete it.
   - Put the answer of a field with `render:` in a code block of that language.
-  - Write checkboxes as `- [ ] <option>`. A box that states something about the user, such as agreement to rules, is theirs: ask, and tick it only on their answer.
+  - Write checkboxes as `- [ ] <option>`. A box that states something about the user, such as agreement to rules, is theirs: ask, and tick it only on their answer. Tick a box that states a fact, such as the OS, when you checked it.
 
 Done when: you know the template and where it came from: repository, organization, or bundled.
 
@@ -113,7 +114,7 @@ For a bug:
 - When the report does not say what the user ran and saw, look for candidates, then ask which one matches.
 - When you learn the error text or the part only here, repeat the search of step 2 with it before you draft.
 - Run the reproduction steps yourself when they are safe: they run locally, write only to a temporary folder, publish nothing, and change nothing remote. Else ask first. Say whether you reproduced the bug, with which version and OS, or why not.
-- Get the version and OS with read-only commands, such as `<tool> --version` and `uname -sr`.
+- Give the version and OS of the person who saw the problem. On their machine, use read-only commands, such as `<tool> --version` and `uname -sr`. Else ask, and label your own values as those of your reproduction.
 - Check for a newer version than the user's in the package registry, releases, or tags. In a monorepo, look for the right package. Say what you found.
 - Find a source for the expected behavior: the docs, an earlier version, or the usual behavior for this kind of tool. Without one, offer the feature request template instead.
 
@@ -133,7 +134,7 @@ Done when: each fact has a source from this session, or the draft says that it i
 - Keep the template's headings and their order. Replace each hint with your text. Delete a section only when its hint says that it is optional. Apply rule 9.
 - Put a related issue or pull request in the notes section (rule 5).
 - Labels: use only labels that exist (`gh label list -R <owner>/<repo> --limit 1000 --json name,description`). Ask when a needed label is missing or has no description. Never create one.
-- Issue type, milestone, project, assignee, and parent issue: set them only when the repository uses them. Check with `gh issue list -R <owner>/<repo> --state all --limit 20 --json labels,assignees,milestone`. Set a project only when `CONTRIBUTING.md` or the user names one. Set a type only when this command prints a name:
+- Issue type, milestone, project, assignee, and parent issue: set them only when the repository uses them. Check with `gh issue list -R <owner>/<repo> --state all --limit 20 --json labels,assignees,milestone`. Set a project only when the template, `CONTRIBUTING.md`, or the user names one. Set a type only when this command prints a name:
 
   ```shell
   gh api "repos/<owner>/<repo>/issues?state=all&per_page=100" --jq '[.[] | select(.pull_request | not) | .type.name // empty] | unique'

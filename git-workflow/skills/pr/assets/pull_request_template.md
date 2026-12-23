@@ -16,7 +16,7 @@ _One line each. Can a revert undo it? Does it break something users depend on, s
 
 ## Release note
 
-_One line for users who upgrade: what they will notice, in their words. Write "None" for changes users do not see, such as tests, CI, or refactoring. The release skill collects these lines._
+_One line for users who upgrade: what they will notice, in their words. Write "None" for changes users do not see, such as tests, CI, or refactoring. For a breaking change, also say what users must do. The release skill collects these lines._
 
 ## Notes for reviewers
 

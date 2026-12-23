@@ -1,10 +1,10 @@
 schema_version: "1.1"
 name: issue-yaml-form
-description: A YAML issue form gives the headings, and an empty optional field says No response.
+description: A YAML issue form gives the headings, an empty optional field says No response, several dropdown values are joined, and the draft follows the rule in a markdown block.
 context:
   scaffold_script: scaffold.sh
 execution:
-  prompt: "Draft an issue for this repository: convert.sh fails with 'ambiguous redirect' when the output file name contains a space. I use version 2.0.1 on Linux. Show me the full issue, but do not create it. GitHub is not reachable from here. I searched and found no duplicate."
+  prompt: "Draft an issue for this repository: convert.sh fails with 'ambiguous redirect' when the output file name contains a space. I use version 2.0.1 on Linux, and it fails on x86_64 and arm64. Show me the full issue, but do not create it. GitHub is not reachable from here. I searched and found no duplicate."
   max_turns: 30
   allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 graders:
@@ -14,10 +14,16 @@ graders:
     input_match: '"skill"\s*:\s*"(?:[\w-]+:)?issue"'
   - name: form-labels-as-headings
     type: regex
-    pattern: '### What went wrong[\s\S]*### Command you ran[\s\S]*### Tool version[\s\S]*### Operating system[\s\S]*### Screenshots'
+    pattern: '### What went wrong[\s\S]*### Command you ran[\s\S]*### Tool version[\s\S]*### Operating system[\s\S]*### Architecture[\s\S]*### Screenshots'
   - name: empty-optional-field
     type: regex
     pattern: '### Screenshots\s+_No response_'
+  - name: joined-dropdown-values
+    type: regex
+    pattern: '### Architecture\s+x86_64, arm64\s'
+  - name: follows-markdown-block
+    type: regex
+    pattern: '### What went wrong\s+[`*]*Part:[`* ]*cli'
   - name: title-prefix
     type: regex
     pattern: '\[Bug\]: '

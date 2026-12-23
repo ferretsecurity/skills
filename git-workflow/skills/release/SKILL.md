@@ -9,6 +9,8 @@ Before step 1, read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it.
 
 When the user asks only for notes or a version number, stop after that part. Make no tag and no release.
 
+When the release brings a private fix (rule 10), do steps 2 to 5 before the fix is public. After the user's OK, land the fix, do step 1, check that the plan still matches the commit, and do steps 6 and 7 at once.
+
 ## Steps
 
 ### 1. Read the repository's rules and check the state
@@ -27,7 +29,7 @@ Then check the state:
 
 1. `<remote>` is the remote you release to, usually `origin`, with repository `<owner>/<repo>`. If `gh repo view --json nameWithOwner` shows another one, ask.
 1. Find the default branch: `git symbolic-ref --short refs/remotes/<remote>/HEAD`, else `gh repo view <owner>/<repo> --json defaultBranchRef`.
-1. If `git rev-parse --is-shallow-repository` prints `true`, run `git fetch --unshallow --tags <remote>`. Else run `git fetch --tags <remote>`. If SSH fails for this or a later git command, follow rule 11.
+1. If `git rev-parse --is-shallow-repository` prints `true`, run `git fetch --unshallow --tags <remote>`. Else run `git fetch --tags <remote>`. `would clobber existing tag` for a moving tag, such as `v1`, is not a failure. If SSH fails for this or a later git command, follow rule 11.
 1. Release from the default branch, `<default>`. For a patch to an older version, use its release branch, and read `<default>` as that branch.
 1. Check that you are on `<default>`, `git status --porcelain` is empty, and `git rev-parse HEAD` equals `git rev-parse <remote>/<default>`.
 1. Check CI on that commit. CI services report to either of two lists. Each command prints the total, then what did not succeed:
@@ -96,6 +98,7 @@ Compare each manifest, such as `package.json`, `pyproject.toml`, or `Cargo.toml`
 A MAJOR bump, or the move from 0.x to 1.0.0, needs a separate approval. List the breaking changes and what stops working, and ask about the number alone.
 
 Name the tag by the written rule. The default is `v1.2.3`, `<component>-v1.2.3` for several components, or `<plugin>--v1.2.3` for Claude Code plugins.
+A package system that reads tags sets the form. A Go module in a subfolder needs `<folder>/v1.2.3`. From v2 on, the module path in its `go.mod` must end in the major version, such as `/v2`.
 When existing tags use another form, ask which to follow.
 
 Then check that the tag is free (rule 4). All three must find nothing: `git rev-parse -q --verify refs/tags/<tag>`, `git ls-remote --tags <remote> refs/tags/<tag>`, and `gh release view <tag> -R <owner>/<repo>`.
@@ -157,7 +160,7 @@ Done when: the user approved the plan and you know the answer about vulnerabilit
    ```
 
    Keep `--cleanup=whitespace`: by default git deletes lines that start with `#`, such as a wrapped `#123`.
-   When `git config user.signingkey` or `git config tag.gpgSign` is set, use `-s` instead of `-a`.
+   When `git config user.signingkey` prints a key, or `git config --type=bool tag.gpgSign` prints `true`, use `-s` instead of `-a`. If signing fails, show the error and ask. Never fall back to an unsigned tag.
 1. Push this one tag by name, never with `--tags`: `git push <remote> refs/tags/<tag>`. If SSH fails, follow rule 11.
 1. Create a draft release. Add `--prerelease` for a prerelease version:
 
@@ -172,6 +175,7 @@ Done when: the draft or the workflow's release exists, and the user has its URL.
 ### 7. Publish
 
 Skip this step when a workflow published the release. Publish only when the user says so. One answer can approve steps 6 and 7 together.
+When another version must stay "Latest", such as a newer major version or the main component, add `--latest=false` to the first command.
 
 ```shell
 gh release edit <tag> -R <owner>/<repo> --draft=false
