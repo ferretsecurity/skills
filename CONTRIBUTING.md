@@ -66,11 +66,11 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
 1. From the repository root, run the evals for one plugin:
 
    ```shell
-   claude plugin eval ./<plugin> --scaffold --ablation with-without --model sonnet --trust-plugin --max-cost-usd 15 \
+   claude plugin eval ./<plugin> --scaffold --ablation with-without --model sonnet --trust-plugin --no-publish --max-cost-usd 15 \
      --allow-tools Write Edit Bash
    ```
 
-   `--scaffold` runs each case's `scaffold.sh`, which builds the test repository. `--allow-tools` must list every tool in the `allowed_tools` of the cases. `Bash` grants any shell command, and the commands run in the sandbox. A narrower grant, such as `"Bash(git:*)"`, denies a compound command when one part is not granted. To skip the runs without the plugin, use `--ablation none` in place of `--ablation with-without`.
+   `--scaffold` runs each case's `scaffold.sh`, which builds the test repository. `--allow-tools` must list every tool in the `allowed_tools` of the cases. `Bash` grants any shell command, and the commands run in the sandbox. A narrower grant, such as `"Bash(git:*)"`, denies a compound command when one part is not granted. `--no-publish` keeps the report on your computer. Always use it: without it, the tool can upload the report to claude.ai. To skip the runs without the plugin, use `--ablation none` in place of `--ablation with-without`.
 
    While you work on a change, add `--runs 1` to lower the cost, and add `--case <glob>` to run only the affected cases. For the final result, use 3 runs, which is the default.
 
@@ -87,7 +87,7 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
 
    A `WITH` score below 1.00 means a check failed with the plugin. The command exits with code 1. A model judges the `llm` checks, so their results can differ between runs.
 
-To add a case, copy a case folder in `<plugin>/evals/` and change its `case.yaml` and `scaffold.sh`. Prefer `regex` or `tool_used` checks. Use an `llm` check only when text cannot decide, because the judge model can fail a correct reply. For the case format and the checks you can use, see [Plugin evals](https://code.claude.com/docs/en/plugin-evals). The tool writes results to `<plugin>/evals/results/`, which git ignores. When your account supports it, the tool also publishes the HTML report to claude.ai as a private page. The report holds the prompts and the grader verdicts. To keep the report local, add `--no-publish`.
+To add a case, copy a case folder in `<plugin>/evals/` and change its `case.yaml` and `scaffold.sh`. Prefer `regex` or `tool_used` checks. Use an `llm` check only when text cannot decide, because the judge model can fail a correct reply. For the case format and the checks you can use, see [Plugin evals](https://code.claude.com/docs/en/plugin-evals). The tool writes results to `<plugin>/evals/results/`, which git ignores.
 
 The eval sandbox makes the git directory read-only, so `git commit` and `git switch -c` fail during a run. A case cannot check the commits or branches the agent makes. Grade the commands the agent runs with a `tool_used` check on `Bash`, or grade its reply.
 
