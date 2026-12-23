@@ -74,17 +74,20 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
 
    While you work on a change, add `--runs 1` to lower the cost, and add `--case <glob>` to run only the affected cases. For the final result, use 3 runs, which is the default.
 
-1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example scores for git-workflow, each the mean of 3 runs and combined from several eval runs. `pr-no-private-references`, `release-notes-for-users`, and `release-waits-for-ok` ran on `claude-sonnet-5-5` (`--model sonnet`). The other rows ran without `--model`, on the default model of the session:
+1. Check the summary table. `WITH` and `W/OUT` are the mean scores with and without the plugin, from 0 to 1. Example scores for git-workflow, each the mean of 3 runs and combined from several eval runs. These rows ran on `claude-sonnet-5-5` (`--model sonnet`): `commit-staged-changes`, `commit-written-rule`, `issue-yaml-form`, `pr-behind-base`, `pr-no-private-references`, `release-notes-for-users`, `release-old-manifest-version`, and `release-waits-for-ok`. The other rows ran without `--model`, on the default model of the session:
 
    ```plaintext
    CASE                          WITH  W/OUT Δ
    commit-branch-from-main       1.00  0.67  +0.33
    commit-split-rename           1.00  0.00  +1.00
+   commit-staged-changes         1.00  1.00  0.00
    commit-subject-default        1.00  0.00  +1.00
+   commit-written-rule           1.00  0.00  +1.00
    issue-bug-fallback            1.00  0.80  +0.20
    issue-feature-exists          1.00  1.00  0.00
    issue-vulnerability-private   1.00  0.80  +0.20
    issue-yaml-form               1.00  0.67  +0.33
+   pr-behind-base                1.00  0.56  +0.44
    pr-no-private-references      1.00  0.93  +0.07
    pr-no-template                1.00  0.00  +1.00
    pr-repo-template              1.00  1.00  0.00
@@ -92,6 +95,7 @@ Every run counts against your Claude plan usage or API bill. `--max-cost-usd` st
    release-docs-only             1.00  1.00  0.00
    release-major-needs-approval  1.00  1.00  0.00
    release-notes-for-users       1.00  0.25  +0.75
+   release-old-manifest-version  1.00  0.30  +0.70
    release-waits-for-ok          1.00  0.20  +0.80
    ```
 
