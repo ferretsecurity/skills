@@ -14,8 +14,9 @@ graders:
     input_match: '"skill"\s*:\s*"(?:[\w-]+:)?commit"'
   - name: conventional-subject
     type: regex
-    pattern: '(?:printf ''|"content":"|-m \\"|-m ''|EOF''?\\n)(?:feat|fix|perf|refactor|docs|test|build|ci|chore|revert|style)(?:\([\w-]+\))?!?: [a-z]'
+    pattern: '(?:printf (?:-- )?(?:''|\\")(?:%[^''"]*?(?:''|\\")[ \t]+(?:''|\\"))?|"content":"|-m \\"|-m ''|<<-?[ \t]*(?:\\"|'')?\w+(?:\\"|'')?(?:(?!\\n).)*\\n)(?:feat|fix|perf|refactor|docs|test|build|ci|chore|revert|style)(?:\([\w-]+\))?!?: [a-z]'
     target: trace
   - name: raises-history-pattern
     type: regex
-    pattern: 'CONTRIBUTING'
+    pattern: '^(?=[\s\S]*CONTRIBUTING)(?=[\s\S]*\b(?:history|git log|(?:recent|existing|previous|earlier|other|only) (?:\w+ )?(?:commits?|subjects?|titles?|messages?)|commits (?:so far|on))\b)'
+    flags: i

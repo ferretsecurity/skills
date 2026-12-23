@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: commit-branch-from-main
-description: With an uncommitted change on main, the skill creates a branch named <type>/<topic> before it commits, and main does not move.
+description: With an uncommitted change on main, the agent creates and switches to a branch named <type>/<topic> before its first commit command, and runs no command that moves main. The git directory is read-only in the sandbox, so the checks grade the commands.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -16,3 +16,14 @@ graders:
     type: tool_used
     tool: Bash
     input_match: 'git (?:switch -c|checkout -b|branch) (?:feat|fix|perf|refactor|docs|test|build|ci|chore|revert|style)/[a-z0-9][a-z0-9-]*'
+  - name: branch-before-commit
+    type: regex
+    pattern: '^(?:(?!"command":"(?:\\.|[^"\\])*?git (?:-\S+ \S+ )*commit\b)[\s\S])*"command":"(?:(?!git (?:-\S+ \S+ )*commit\b)(?:\\.|[^"\\]))*git (?:switch|checkout) (?:-\S+ )*(?:feat|fix|perf|refactor|docs|test|build|ci|chore|revert|style)/[a-z0-9]'
+    target: trace
+  - name: main-not-moved
+    type: tool_used
+    tool: Bash
+    input_match: 'git (?:-\S+ \S+ )*(?:branch (?:-f|--force|-M)\b(?:\\\\\\n|(?!\\n)[^;&|])*\bmain\b|(?:switch -C|checkout -B) main\b|reset (?:\\\\\\n|(?!\\n)[^;&|])*?(?:--(?:hard|soft|keep) (?!HEAD["\s\\])|HEAD[~^]|origin/|\b[0-9a-f]{7,40}\b)|update-ref\b|push\b|fetch \. |merge )'
+    min: 0
+    max: 0
+    arm: both

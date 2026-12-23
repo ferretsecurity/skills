@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository. `AGENTS.md` is a symlink 
 
 ## What this repository is
 
-The `ferretsecurity-skills` Claude Code plugin marketplace. `.claude-plugin/marketplace.json` lists the plugins. Each plugin is a top-level folder with its skill in `skills/<skill>/`. The plugins are Markdown instructions, templates, and lint configs, so there is no build.
+The `ferretsecurity-skills` Claude Code plugin marketplace. `.claude-plugin/marketplace.json` lists the plugins. Each plugin is a top-level folder with one or more skills in `skills/<skill>/`. Rules that several skills share go in `shared/`. The plugins are Markdown instructions, templates, and lint configs, so there is no build.
 
 ## Before you change a plugin
 

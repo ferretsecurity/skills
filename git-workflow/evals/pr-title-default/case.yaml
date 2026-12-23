@@ -14,7 +14,9 @@ graders:
     input_match: '"skill"\s*:\s*"(?:[\w-]+:)?pr"'
   - name: conventional-title
     type: regex
-    pattern: '(^|\n)[^\n]*\bfeat(\([\w-]+\))?!?: \S'
+    pattern: '^(?!(?:(?!\btitle\**:)[\s\S])*\btitle\**:[\s*_\x60]*(?!feat)\w)[\s\S]*(?:^|\n|\btitle\b(?: is| \([^)\n]*\))?)[\s#>*_:|\x60]*feat(?:\([\w-]+\))?!?: \S'
+    flags: i
   - name: raises-history-pattern
     type: regex
-    pattern: 'CONTRIBUTING'
+    pattern: '^(?=[\s\S]*CONTRIBUTING)(?=[\s\S]*\b(?:history|git log|(?:recent|existing|previous|earlier|other|only) (?:\w+ )?(?:commits?|subjects?|titles?|messages?)|commits (?:so far|on))\b)'
+    flags: i

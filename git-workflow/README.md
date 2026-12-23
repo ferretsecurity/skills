@@ -5,15 +5,15 @@ A Claude Code plugin for git workflow text. It has four skills:
 | Skill | What it does |
 |---|---|
 | `commit` | Chooses a branch name, splits a change into commits, and writes each commit message. |
-| `pr` | Writes a GitHub pull request title, description, and fields from the repository's pull request template. |
+| `pr` | Writes a GitHub pull request title, description, and fields, such as reviewers and labels. |
 | `issue` | Searches for duplicates, fills the issue template, and files or revises a GitHub issue. Drafts vulnerability reports privately. |
 | `release` | Chooses the next version, writes release notes from merged pull requests, tags the version, and creates a GitHub release. |
 
-The `pr` skill uses the repository's template. Without one, it uses the organization default in the owner's `.github` repository.
+Each skill shows its text first. It commits, pushes, or publishes only when you ask or say OK. For a local commit, you can tell it not to ask.
 
-The `pr` skill has no sections of its own: it follows the template. If neither the repository nor the organization has a template, the skill uses its [bundled template](skills/pr/assets/pull_request_template.md).
+Your repository's written rules win over the plugin defaults. The skills read `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, templates, and tool configs such as commitlint. History alone never changes the format: when it shows another style, the skill asks which to follow. To set a rule for your team, write it in `CONTRIBUTING.md`.
 
-The `issue` skill looks for an issue template in the same order: the repository, then the organization. Without one, it uses its bundled [bug report](skills/issue/assets/bug_report.md) or [feature request](skills/issue/assets/feature_request.md) template.
+The `pr` and `issue` skills use the repository's template, then the one in the owner's `.github` repository, then a bundled one: [pull request](skills/pr/assets/pull_request_template.md), [bug report](skills/issue/assets/bug_report.md), or [feature request](skills/issue/assets/feature_request.md).
 
 The rules that every skill in the plugin follows are in [`shared/rules.md`](shared/rules.md). For example, when SSH fails for a GitHub remote, a skill uses HTTPS with your `gh` sign-in and tells you.
 
@@ -22,7 +22,7 @@ The rules that every skill in the plugin follows are in [`shared/rules.md`](shar
 Prerequisites:
 
 - The `ferretsecurity-skills` marketplace, added as described in the [repository README](../README.md#add-the-marketplace).
-- The GitHub CLI (`gh`), signed in to GitHub, for GitHub tasks: opening a pull request, filing an issue, and making a release. Reading a private organization template needs it too. To check, run `gh auth status`.
+- The GitHub CLI (`gh`), signed in to GitHub, for GitHub tasks: opening a pull request, filing an issue, and making a release. Reading a private organization template needs it too. To check, run `gh auth status`. The `commit` skill needs only git. On another host, such as GitLab, the `pr` skill writes the text, and you open the request.
 
 1. Install the plugin:
 
@@ -39,12 +39,12 @@ Prerequisites:
 
 ## Quick start
 
+Claude Code loads a skill when your request matches its task. To call one by name, type `/git-workflow:commit`, `/git-workflow:pr`, `/git-workflow:issue`, or `/git-workflow:release`. The short name, such as `/commit`, works when no other command uses it.
+
 ### Commit a change
 
 In Claude Code, with uncommitted changes, ask "Commit this change".
-Claude Code loads the skill when you commit or write a commit message. To call it by name, type `/git-workflow:commit`, or `/commit` when no other command uses that name.
-
-The skill reads the repository's commit rules, proposes a branch when you are on the default branch, and splits the change into commits. It shows the branch, the files in each commit, and each full message. It commits after you say OK, or right away when you say "commit it, don't ask". It never pushes unless you ask.
+The skill reads the repository's commit rules, proposes a branch when you are on the default branch, and splits the change into commits. It shows the branch, the files in each commit, and each full message. It commits after you say OK, or right away when you say "commit it, don't ask".
 
 Without a written rule, messages follow the [bundled format](skills/commit/references/commit-format.md), which is Conventional Commits. Branches are named `<type>/<short-topic>`.
 
@@ -68,11 +68,9 @@ I have not pushed. Tell me when you want `git push -u origin refactor/rename-mod
 ### Write a pull request description
 
 In Claude Code, on the branch you want to merge, ask "Write a pull request description for this branch".
-Claude Code loads the skill when you open a pull request or write its description. To call it by name, type `/git-workflow:pr`, or `/pr` when no other command uses that name.
+The `pr` skill fills the template from the branch's commits and the checks you ran, and shows you the title, body, and fields. It opens or updates the pull request only when you ask. When the change is not committed, it uses the `commit` skill first. It leaves a checkbox empty when it did not check the statement.
 
-The `pr` skill fills the template from the branch's commits and the checks you ran, and shows you the title, body, and fields. It opens the pull request only when you ask. When the change is not committed, it uses the `commit` skill first. It leaves a checkbox empty when it did not check the statement.
-
-The skill checks the title, body, commit messages, and diff for secrets, personal details, local paths, and internal URLs. It tells you about content it finds in a commit. Before it opens the pull request, it checks that the remote branch matches your local commit.
+The skill checks the title, body, commit messages, and diff for secrets, personal details, local paths, and internal URLs. It tells you about content it finds in a commit. Before it opens the pull request, it checks that the remote branch matches your local commit. If they differ, it asks before it pushes.
 
 Example of the final report, trimmed:
 
@@ -86,10 +84,6 @@ Body (from .github/pull_request_template.md, saved at /tmp/[...]/pr-body.md)
 Adds a `--json` flag to `wordcount.py` so the counts can be consumed by other
 tools instead of parsed out of the tab-separated text. [...]
 
-## Related issues
-
-None
-
 ## How I checked it
 
 I did not run it. [...]
@@ -100,11 +94,9 @@ I have not opened the PR. Tell me when you want `gh pr create --base main` run.
 ### Report a bug or request a feature
 
 In Claude Code, in the project repository, ask "Write a bug report: the JSON output fails" or "Open a feature request for a dry run".
-Claude Code loads the skill when you file or revise an issue. To call it by name, type `/git-workflow:issue`, or `/issue` when no other command uses that name.
-
 The `issue` skill searches open and closed issues and pull requests, fills the issue template, and checks the facts. For a bug, it runs the steps when that is safe. It shows the title, body, and labels, and creates the issue only after you say OK.
 
-A possible vulnerability that is not already public never becomes a public issue: the skill drafts a private report and names the private channel.
+A possible vulnerability that is not already public never becomes a public issue: the skill drafts a private report and names the private channel. If the project has no private channel, it offers a public issue that only asks for a contact, without details. It sends a report through GitHub only when you ask.
 
 Example of the final report, trimmed:
 
@@ -127,9 +119,10 @@ I reproduced the bug and wrote the report. I haven't created the issue.
 ### Release a version
 
 In Claude Code, on an up-to-date default branch, ask "Release the next version". For a patch to an older version, use its release branch.
-Claude Code loads the skill when you release a version or write release notes. To call it by name, type `/git-workflow:release`, or `/release` when no other command uses that name.
+The `release` skill checks CI, finds the pull requests merged since the last tag, and proposes a version. It shows the notes, the tag, and the commands, and waits for your OK. In the same message, it asks whether any change fixes a vulnerability, unless your request says so. It asks separately before a major version.
 
-The `release` skill checks CI, finds the pull requests merged since the last tag, and proposes a version. It shows the notes, the tag, and the commands, and waits for your OK. In the same message, it asks whether any change fixes a vulnerability, unless your request says so. It creates a draft release, and publishes it only when you say so. It asks separately before a major version.
+After your OK, it pushes the tag and creates a draft release. A pushed tag is public and hard to take back. It publishes the draft only when you say so. If a workflow publishes from the tag, your OK to push the tag also publishes. When a tool such as release-please, changesets, or semantic-release makes the tags, the skill does not tag. It tells you how that tool releases.
+
 When a manifest or `CHANGELOG.md` needs the new version, the skill proposes that change first. After the merge, ask for the release again.
 
 Without a written rule, the notes follow the [bundled template](skills/release/assets/release_notes_template.md).
@@ -171,35 +164,19 @@ The skills read their templates, formats, and `shared/rules.md` from the plugin 
 }
 ```
 
-If you set `CLAUDE_CONFIG_DIR`, write the absolute path of the plugin folder with a `//` prefix instead, for example `Read(//<config dir>/plugins/cache/ferretsecurity-skills/git-workflow/**)`. The rule covers only this plugin's files. Without it, you approve each read when the skill runs.
+If you set `CLAUDE_CONFIG_DIR`, write the absolute path of the plugin folder with a `//` prefix instead, for example `Read(//<config dir>/plugins/cache/ferretsecurity-skills/git-workflow/**)`. The rule covers only this plugin's files.
 
 ## Update the plugin
 
-1. Fetch the latest marketplace:
+Fetch the latest marketplace, update the plugin, and then restart Claude Code:
 
-   ```shell
-   claude plugin marketplace update ferretsecurity-skills
-   ```
-
-1. Update the plugin:
-
-   ```shell
-   claude plugin update git-workflow@ferretsecurity-skills
-   ```
-
-1. Restart Claude Code.
+```shell
+claude plugin marketplace update ferretsecurity-skills
+claude plugin update git-workflow@ferretsecurity-skills
+```
 
 ## Move from writing-prs
 
-The plugin `writing-prs` is now the skill `pr` in `git-workflow`. The marketplace has a `renames` entry that maps `writing-prs` to `git-workflow`.
+The plugin `writing-prs` is now the skill `pr` in `git-workflow`, and its command is `/git-workflow:pr`. An enabled install moves when you [update the plugin](#update-the-plugin). If Claude Code then reports that the plugin is "not cached", run `/reload-plugins`.
 
-After the marketplace refreshes, Claude Code moves each enabled `writing-prs` install to `git-workflow`. It can show "Renamed to git-workflow" once. The command `/writing-prs:writing-prs` is now `/git-workflow:pr`.
-
-A disabled `writing-prs` install stays disabled and does not move. To use the skill, install `git-workflow` as described in [Install](#install).
-
-To move now, run these steps:
-
-1. Run `claude plugin marketplace update ferretsecurity-skills`.
-1. Run `claude plugin update git-workflow@ferretsecurity-skills`.
-1. Restart Claude Code. If Claude Code reports that the plugin is "not cached", run `/reload-plugins`.
-1. Update permission rules that name `writing-prs`. Rules for the plugin folder now use `git-workflow`, as in [Allow reads of the plugin folder](#allow-reads-of-the-plugin-folder).
+A disabled `writing-prs` install does not move: [install](#install) `git-workflow`. Change permission rules that name `writing-prs` to use `git-workflow`.

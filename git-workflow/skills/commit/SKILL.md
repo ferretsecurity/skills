@@ -22,7 +22,7 @@ git config --local commit.template
 
 Also check for a `commitlint` key in `package.json`, also in the package you change, and a `commit-msg` hook in the folder `git rev-parse --git-path hooks` prints.
 
-Without a written rule, read `git log --no-merges --format=%s -20`. For a different pattern, follow rule 1 in your final reply, even when you commit without asking. History can suggest a scope word, never the format.
+Without a written rule, read `git log --no-merges --format=%s -20`. When it shows a different pattern, do three things in your final reply, even when you commit without asking: name the pattern, ask which to follow, and suggest writing the choice into `CONTRIBUTING.md`. History can suggest a scope word, never the format.
 
 Done when: you know which rule or default each message follows.
 
