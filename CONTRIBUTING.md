@@ -167,6 +167,12 @@ Without the skill, run these steps:
 
 After the release, update the installed plugin as described in the plugin README. Then run each changed skill once in a normal Claude Code session. The evals load the plugin from its folder and grant `Read`, so they cannot show the permission prompt for reads from the installed plugin. If the run fails, fix it in a new patch version.
 
+## Commit messages and branches
+
+Write commit messages as [Conventional Commits](https://www.conventionalcommits.org), for example `fix(parser): accept an empty file`.
+Name branches `<type>/<short-topic>`, for example `fix/empty-file`.
+The [`git-workflow` plugin](git-workflow/README.md) does both for you.
+
 ## Pull request checklist
 
 - [ ] `claude plugin validate .` passes.
