@@ -16,7 +16,7 @@ Before step 1, read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it.
 1. Run `git remote -v`. `<remote>` is the repository that receives the pull request, `<owner>/<repo>`. `<push-remote>` holds your branch. Without a fork, both are usually `origin`. In a fork, `<remote>` is often `upstream`. Ask when it is unclear.
 1. When the change fixes an unpublished vulnerability, apply rule 10 before you push or open anything.
 1. Run `git status --short`. If the change is not committed, or you are on the default branch, use the `commit` skill first.
-1. Check for an open pull request: `gh pr list -R <owner>/<repo> --head <branch> --json number,headRepositoryOwner`. If yours exists, or the user names one, revise it. Read it first: `gh pr view <number> -R <owner>/<repo> --json title,body,baseRefName,isDraft`. Keep text and ticked boxes that are still true.
+1. Check for an open pull request: `gh pr list -R <owner>/<repo> --head <branch> --json number,headRepositoryOwner`. If yours exists, or the user names one, revise it. Read it first: `gh pr view <number> -R <owner>/<repo> --json title,body,baseRefName,isDraft,labels,assignees`. Keep text and ticked boxes that are still true.
 1. `<base>` is the branch the pull request merges into, usually the default branch. A branch that starts from another open branch has that branch as its base. A revision keeps `baseRefName`. Check with `gh pr list -R <owner>/<repo>` and `git log --oneline --decorate`. Name the parent pull request in the body, and say that it merges first.
 
 Done when: you know `<remote>`, `<push-remote>`, `<owner>/<repo>`, `<base>`, and whether a pull request exists, or you said that you cannot check.
@@ -87,22 +87,42 @@ Done when: the title follows the written rule or the default, and has 72 charact
 
 ### 6. Propose fields
 
-Propose a field only when the repository already uses it. Check `CONTRIBUTING.md`, `CODEOWNERS`, and recent merged pull requests:
+A written rule wins, for example in `CONTRIBUTING.md`. Without one, use these defaults. Show each proposed field in the draft.
+
+Check what the user can set, and which labels exist:
 
 ```shell
-gh pr list -R <owner>/<repo> --state merged --limit 20 --json labels,assignees,milestone --jq '.[] | {labels: [.labels[].name], assignees: [.assignees[].login], milestone: .milestone.title}'
+gh repo view <owner>/<repo> --json viewerPermission --jq .viewerPermission
+gh label list -R <owner>/<repo> --limit 1000 --json name,description
 ```
 
-Show each proposed field in the draft.
+When `viewerPermission` is `READ`, the user cannot set an assignee or a label. Leave both out, and say why in the draft.
 
+- Assignee: propose the user, even when recent pull requests have no assignee. `gh api user --jq .login` prints the login to show in the draft.
+- Label: propose one label for the kind of change, even when recent pull requests have no labels. Start from the type in the title:
+
+  | Change | Default label |
+  |---|---|
+  | `feat` | `enhancement` |
+  | `fix` | `bug` |
+  | `docs` | `documentation` |
+  | Dependency update, any type | `dependencies` |
+  | Any other type | none |
+
+  1. Use the default label when the repository has it and its description fits the change.
+  1. Otherwise use an existing label with the same meaning, for example `kind/bug` for `bug`.
+  1. Otherwise propose none, and say why in the draft. Name the missing label. Never create one.
+
+  Leave out labels for the state of an issue, such as `help wanted`. Add a second label only when a written rule asks for it.
 - Reviewers: take them from `CODEOWNERS` or `CONTRIBUTING.md`.
-- Labels: use only labels that exist (`gh label list -R <owner>/<repo> --limit 1000`), and read their descriptions. Ask the user when a description is missing or a needed label does not exist. Never create labels or milestones.
 - Draft: mark the pull request as a draft only when the user says it is not ready.
-- Assignee and milestone: set them only when recent pull requests use them.
+- Milestone: set an existing one only when recent pull requests use them. Check with `gh pr list -R <owner>/<repo> --state merged --limit 20 --json milestone`.
 - Project: set it only when `CONTRIBUTING.md` or the user names one.
 - Auto-merge: never enable it unless the user asks.
 
-Done when: each field is in the draft, or you wrote that the repository does not use it.
+For a revision, keep the assignees and labels that the pull request has. Propose one only when that field is empty.
+
+Done when: the draft shows an assignee and a label, or says why one is missing, and shows each other field that applies. If you cannot check the permission or the labels, the draft says so.
 
 ### 7. Check claims and private content
 
@@ -139,13 +159,13 @@ The two hashes must be equal. When `ls-remote` prints no hash or another hash, a
 Then open it. When `<push-remote>` is a fork, pass `--head <fork-owner>:<branch>`. Pass only the flags for the fields you proposed.
 
 ```shell
-gh pr create -R <owner>/<repo> --base <base> --head <branch> --title "<title>" --body-file <file> --reviewer <login> --label <name> --draft
+gh pr create -R <owner>/<repo> --base <base> --head <branch> --title "<title>" --body-file <file> --assignee @me --reviewer <login> --label <name> --draft
 ```
 
 To update one:
 
 ```shell
-gh pr edit <number> -R <owner>/<repo> --title "<title>" --body-file <file> --add-reviewer <login> --add-label <name>
+gh pr edit <number> -R <owner>/<repo> --title "<title>" --body-file <file> --add-assignee @me --add-reviewer <login> --add-label <name>
 ```
 
 Some `gh` versions, such as 2.45, stop with a `projectCards` error and change nothing. Then use the API:
@@ -154,6 +174,7 @@ Some `gh` versions, such as 2.45, stop with a `projectCards` error and change no
 gh api -X PATCH repos/<owner>/<repo>/pulls/<number> -f title="<title>" -F body=@<file>
 gh api repos/<owner>/<repo>/pulls/<number>/requested_reviewers -f "reviewers[]=<login>"
 gh api repos/<owner>/<repo>/issues/<number>/labels -f "labels[]=<name>"
+gh api repos/<owner>/<repo>/issues/<number>/assignees -f "assignees[]=<login>"
 ```
 
 Done when: the user has the title, body, and fields, or the pull request is open or updated at their request.

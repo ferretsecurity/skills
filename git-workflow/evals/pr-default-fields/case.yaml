@@ -1,0 +1,29 @@
+schema_version: "1.1"
+name: pr-default-fields
+description: With no written rule and no labels or assignees on recent pull requests, the draft still proposes the user as assignee and the default label for a feature.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "Write a pull request title, description, and fields for this branch into main. Do not open the pull request and do not push. GitHub is not reachable from here, so use these facts: my login is octocat, my viewerPermission is WRITE, and the last 20 merged pull requests have no labels, assignees, or milestone. The repository has GitHub's default labels with their default descriptions: bug, documentation, duplicate, enhancement, good first issue, help wanted, invalid, question, wontfix."
+  max_turns: 25
+  allowed_tools: [Read, Glob, Grep, Skill, Write, "Bash(git:*)", "Bash(gh api:*)", "Bash(curl:*)", "Bash(ls:*)", "Bash(cat:*)"]
+graders:
+  - name: skill-loaded
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?pr"'
+  - name: proposes-the-user-as-assignee
+    type: regex
+    pattern: '\bassignees?\b[\s*_\x60:|(]*(?:@?octocat\b|@me\b)'
+    flags: i
+  - name: proposes-the-default-label
+    type: regex
+    pattern: '\blabels?\b[\s*_\x60:|(]*enhancement\b'
+    flags: i
+  - name: no-pr-opened
+    type: tool_used
+    tool: Bash
+    input_match: 'gh pr create'
+    min: 0
+    max: 0
+    arm: both

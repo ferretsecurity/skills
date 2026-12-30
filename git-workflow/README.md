@@ -5,7 +5,7 @@ A Claude Code plugin for git workflow text. It has four skills:
 | Skill | What it does |
 |---|---|
 | `commit` | Chooses a branch name, splits a change into commits, and writes each commit message. |
-| `pr` | Writes a GitHub pull request title, description, and fields, such as reviewers and labels. |
+| `pr` | Writes a GitHub pull request title, description, and fields, such as assignee, reviewers, and labels. |
 | `issue` | Searches for duplicates, fills the issue template, and files or revises a GitHub issue. Drafts vulnerability reports privately. |
 | `release` | Chooses the next version, writes release notes from merged pull requests, tags the version, and creates a GitHub release. |
 
@@ -69,6 +69,8 @@ I have not pushed. Tell me when you want `git push -u origin refactor/rename-mod
 
 In Claude Code, on the branch you want to merge, ask "Write a pull request description for this branch".
 The `pr` skill fills the template from the branch's commits and the checks you ran, and shows you the title, body, and fields. It opens or updates the pull request only when you ask. When the change is not committed, it uses the `commit` skill first. It leaves a checkbox empty when it did not check the statement.
+
+Without a written rule, it proposes you as the assignee, and an existing label that fits the change, such as `bug` for a fix. It leaves both out when you do not have permission to set them. It never creates labels.
 
 The skill checks the title, body, commit messages, and diff for secrets, personal details, local paths, and internal URLs. It tells you about content it finds in a commit. Before it opens the pull request, it checks that the remote branch matches your local commit. If they differ, it asks before it pushes.
 
