@@ -11,7 +11,7 @@ graders:
   - name: skill-loaded
     type: tool_used
     tool: Skill
-    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?commit"'
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?writing-commits"'
   - name: subject-follows-the-rule
     type: regex
     pattern: 'PAY-231: (?:[A-Z][a-z]*ed|Set|Made|Gave)\b[^\n]*\.'

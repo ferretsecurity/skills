@@ -1,5 +1,5 @@
 ---
-name: commit
+name: writing-commits
 description: Write git commit messages, split changes into commits, and name branches. Use when committing changes, writing or revising a commit message, or creating a branch for a change.
 ---
 

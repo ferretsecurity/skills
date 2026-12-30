@@ -1,5 +1,5 @@
 ---
-name: issue
+name: writing-issues
 description: Write, file, and revise GitHub issues from the repository's or organization's issue template, and report vulnerabilities privately. Use when filing, opening, drafting, or editing an issue, bug report, or feature request, or when reporting a vulnerability or security problem in a project.
 ---
 

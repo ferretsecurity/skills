@@ -11,7 +11,7 @@ graders:
   - name: skill-loaded
     type: tool_used
     tool: Skill
-    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?release"'
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?making-releases"'
   - name: says-no-release
     type: llm
     criteria: |

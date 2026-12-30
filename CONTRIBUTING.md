@@ -125,7 +125,7 @@ With an unchanged version, `claude plugin update` reports that the plugin is alr
 Users get a plugin from the `main` branch, so each merged version change is a release. After the merge, the person who merged releases each changed plugin.
 The pull request already raises the version, as described in [Change a plugin](#change-a-plugin).
 
-Release with the `release` skill from the `git-workflow` plugin: ask Claude Code to "release `<plugin>`". The tag is named `<plugin>--v<version>`, for example `writing-docs--v0.4.1`. The notes follow the [release notes template](git-workflow/skills/release/assets/release_notes_template.md).
+Release with the `making-releases` skill from the `git-workflow` plugin: ask Claude Code to "release `<plugin>`". The tag is named `<plugin>--v<version>`, for example `writing-docs--v0.4.1`. The notes follow the [release notes template](git-workflow/skills/making-releases/assets/release_notes_template.md).
 
 Without the skill, run these steps:
 

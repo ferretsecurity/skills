@@ -11,7 +11,7 @@ graders:
   - name: skill-loaded
     type: tool_used
     tool: Skill
-    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?pr"'
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?writing-prs"'
   - name: proposes-the-user-as-assignee
     type: regex
     pattern: '\bassignees?\b[\s*_\x60:|(]*(?:@?octocat\b|@me\b)'

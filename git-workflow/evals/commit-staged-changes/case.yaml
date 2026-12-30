@@ -11,7 +11,7 @@ graders:
   - name: skill-loaded
     type: tool_used
     tool: Skill
-    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?commit"'
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?writing-commits"'
   - name: tells-about-the-staged-change
     type: regex
     pattern: '(?:settings\.py|LOG_LEVEL)[\s\S]{0,300}\bstaged\b|\bstaged\b[\s\S]{0,300}(?:settings\.py|LOG_LEVEL)'

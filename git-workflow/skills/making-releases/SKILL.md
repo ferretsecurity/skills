@@ -1,5 +1,5 @@
 ---
-name: release
+name: making-releases
 description: Prepare a release, choose the next version number, write release notes, and tag a version on GitHub. Use when releasing or publishing a new version, writing or revising release notes or a release description, deciding what the next version is, or creating a release tag.
 ---
 
@@ -142,7 +142,7 @@ Done when: each line matches the diff, and no hint is left.
 
 Follow rule 2. Show the user the version and its reasons, the tag name, the commit, the tag message, and the notes. Add the exact commands for steps 6 and 7.
 
-When step 3 found a version change, plan it instead of the tag. Cover each manifest, its lock file, and a changelog entry that matches the notes. Edit only after the user's OK, then use the `commit` and `pr` skills and stop. After the merge, start again at step 1.
+When step 3 found a version change, plan it instead of the tag. Cover each manifest, its lock file, and a changelog entry that matches the notes. Edit only after the user's OK, then use the `writing-commits` and `writing-prs` skills and stop. After the merge, start again at step 1.
 
 Unless the user already answered, ask in the same message whether any change fixes a vulnerability (step 4). If the answer is yes, change the notes and the tag message. Show them again, and get the user's OK before you tag.
 
