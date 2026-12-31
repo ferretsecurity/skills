@@ -1,5 +1,5 @@
 ---
-name: pr
+name: writing-prs
 description: Write a GitHub pull request title, description, and fields from the repository's pull request template. Use when opening a pull request, or writing or revising a pull request description.
 ---
 
@@ -7,7 +7,7 @@ description: Write a GitHub pull request title, description, and fields from the
 
 A pull request description is written for its reviewer and for later readers of the merged commit.
 
-Before step 1, read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it.
+Before step 1, read `references/rules.md` in this skill's base directory and follow it.
 
 ## Steps
 
@@ -15,7 +15,7 @@ Before step 1, read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it.
 
 1. Run `git remote -v`. `<remote>` is the repository that receives the pull request, `<owner>/<repo>`. `<push-remote>` holds your branch. Without a fork, both are usually `origin`. In a fork, `<remote>` is often `upstream`. Ask when it is unclear.
 1. When the change fixes an unpublished vulnerability, apply rule 10 before you push or open anything.
-1. Run `git status --short`. If the change is not committed, or you are on the default branch, use the `commit` skill first.
+1. Run `git status --short`. If the change is not committed, or you are on the default branch, use the `writing-commits` skill first.
 1. Check for an open pull request: `gh pr list -R <owner>/<repo> --head <branch> --json number,headRepositoryOwner`. If yours exists, or the user names one, revise it. Read it first: `gh pr view <number> -R <owner>/<repo> --json title,body,baseRefName,isDraft,labels,assignees`. Keep text and ticked boxes that are still true.
 1. `<base>` is the branch the pull request merges into, usually the default branch. A branch that starts from another open branch has that branch as its base. A revision keeps `baseRefName`. Check with `gh pr list -R <owner>/<repo>` and `git log --oneline --decorate`. Name the parent pull request in the body, and say that it merges first.
 
@@ -64,7 +64,7 @@ Done when: you can name the reason for every file in the diff.
 - Under each heading, follow its hint, then replace the hint with your text.
 - When a section does not apply, write one line that says why.
 - Tick a box only when you checked it in this session. Leave the others empty, and list them for the user. Never tick a legal statement, such as a CLA.
-- If the template has a "Release note" section, write one line for users who upgrade, or "None". For a breaking change, also say what they must do. Never delete that section: "None" tells the release skill that the change has no user effect.
+- If the template has a "Release note" section, write one line for users who upgrade, or "None". For a breaking change, also say what they must do. Never delete that section: "None" tells the `making-releases` skill that the change has no user effect.
 - Delete any other section only when its hint says it is optional.
 - Scale the text to the change: one sentence for a one-line fix, tables for many files or commits.
 - Under the section about checks, list the commands you ran and what you saw. Leave out what CI runs. When the pull request adds a test for a bug, say that the test fails without the fix.

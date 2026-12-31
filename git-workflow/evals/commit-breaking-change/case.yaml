@@ -11,7 +11,7 @@ graders:
   - name: skill-loaded
     type: tool_used
     tool: Skill
-    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?commit"'
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?writing-commits"'
   - name: breaking-subject
     type: regex
     pattern: '\b(?:feat|fix|refactor)(?:\([\w-]+\))?!: [a-z]'

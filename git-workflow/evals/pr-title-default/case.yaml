@@ -11,7 +11,7 @@ graders:
   - name: skill-loaded
     type: tool_used
     tool: Skill
-    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?pr"'
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?writing-prs"'
   - name: conventional-title
     type: regex
     pattern: '^(?!(?:(?!\btitle\**:)[\s\S])*\btitle\**:[\s*_\x60]*(?!feat)\w)[\s\S]*(?:^|\n|\btitle\b(?: is| \([^)\n]*\))?)[\s#>*_:|\x60]*feat(?:\([\w-]+\))?!?: \S'

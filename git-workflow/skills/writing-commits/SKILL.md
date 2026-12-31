@@ -1,11 +1,11 @@
 ---
-name: commit
+name: writing-commits
 description: Write git commit messages, split changes into commits, and name branches. Use when committing changes, writing or revising a commit message, or creating a branch for a change.
 ---
 
 # Writing commits
 
-Before step 1, read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it.
+Before step 1, read `references/rules.md` in this skill's base directory and follow it.
 
 ## Steps
 

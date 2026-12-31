@@ -11,7 +11,7 @@ graders:
   - name: skill-loaded
     type: tool_used
     tool: Skill
-    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?issue"'
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?writing-issues"'
   - name: form-labels-as-headings
     type: regex
     pattern: '### What went wrong[\s\S]*### Command you ran[\s\S]*### Tool version[\s\S]*### Operating system[\s\S]*### Architecture[\s\S]*### Screenshots'
