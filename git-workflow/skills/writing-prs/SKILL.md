@@ -7,7 +7,7 @@ description: Write a GitHub pull request title, description, and fields from the
 
 A pull request description is written for its reviewer and for later readers of the merged commit.
 
-Before step 1, read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it.
+Before step 1, read `references/rules.md` in this skill's base directory and follow it.
 
 ## Steps
 

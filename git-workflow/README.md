@@ -156,7 +156,7 @@ Does either change fix a vulnerability? If yes, I'll move it under Security.
 
 ## Allow reads of the plugin folder
 
-The skills read their templates, formats, and `shared/rules.md` from the plugin folder. Claude Code asks for permission once per read. To allow reads of the plugin folder, add this rule to the `permissions.allow` list in `~/.claude/settings.json`:
+The skills read their templates, formats, and rules from the plugin folder. Claude Code asks for permission once per read. To allow reads of the plugin folder, add this rule to the `permissions.allow` list in `~/.claude/settings.json`:
 
 ```json
 {

@@ -8,7 +8,7 @@ description: Write, file, and revise GitHub issues from the repository's or orga
 An issue is written for a maintainer who was not there, and for the next person who has the same problem.
 The sections come from an issue template.
 
-Before step 1, read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it.
+Before step 1, read `references/rules.md` in this skill's base directory and follow it.
 
 In the commands, `<owner>/<repo>` is the repository that gets the issue. It is not always the current checkout.
 Without `gh` or GitHub access, say what you could not check, ask the user, and hand over the draft for the web form.

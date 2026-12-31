@@ -31,6 +31,14 @@ vale --config writing-docs/skills/writing-docs/lint/.vale.ini $(git ls-files REA
 npx --yes markdownlint-cli2@0.23.2 --config writing-docs/skills/writing-docs/lint/.markdownlint-cli2.yaml $(git ls-files README.md CONTRIBUTING.md MAINTAINERS.md '*/README.md' '*/skills/*/SKILL.md' '*/skills/*/references/*.md' '*/shared/*.md' ':!:*/assets/*')
 ```
 
+When you change a rule in `git-workflow/shared/rules.md`, copy it into each skill:
+
+```shell
+scripts/sync-shared-rules.sh
+```
+
+Each skill needs its own copy, `references/rules.md`, because some tools install a skill folder alone. Edit only the file in `shared/`. A GitHub check fails when a copy differs.
+
 After you commit, check that each changed plugin has the same version in `plugin.json` and `marketplace.json`:
 
 ```shell
@@ -178,6 +186,7 @@ The [`git-workflow` plugin](git-workflow/README.md) does both for you.
 
 - [ ] `claude plugin validate .` passes.
 - [ ] Both linters report zero errors.
+- [ ] `scripts/sync-shared-rules.sh --check` passes.
 - [ ] The plugin version is raised in `plugin.json` and `marketplace.json`, and the two match. A change to only the README or evals keeps the version.
 - [ ] When the change affects what the plugin README says, the README is updated in the same pull request.
 - [ ] A rule change in a skill has a new or updated eval case.

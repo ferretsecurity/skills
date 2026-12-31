@@ -3,7 +3,7 @@
 Follow this when a problem is, or can be, a vulnerability. The reporter is the user. The report stays private until the maintainers publish it.
 
 Until then, put no detail of it in a public issue, comment, pull request, commit message, branch name, or search query.
-When the user wants to fix it too, follow rule 10 in the plugin's `shared/rules.md`.
+When the user wants to fix it too, follow rule 10 in `references/rules.md` in this skill's base directory.
 
 ## 1. Find the private channel
 

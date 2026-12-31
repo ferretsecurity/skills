@@ -5,7 +5,7 @@ description: Prepare a release, choose the next version number, write release no
 
 # Making releases
 
-Before step 1, read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it.
+Before step 1, read `references/rules.md` in this skill's base directory and follow it.
 
 When the user asks only for notes or a version number, stop after that part. Make no tag and no release.
 
